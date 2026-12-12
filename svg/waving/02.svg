@@ -1,5 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="192" height="208" viewBox="0 0 192 208"><title>Clawd waving 2</title><g transform="translate(21 34) scale(10)"><path d="M3,12.38 h1 L4,15 h-1 Z" fill="#DE886D"/><path d="M5,12.38 h1 L6,15 h-1 Z" fill="#DE886D"/><path d="M9,12.38 h1 L10,15 h-1 Z" fill="#DE886D"/><path d="M11,12.38 h1 L12,15 h-1 Z" fill="#DE886D"/><g transform="translate(0 0) rotate(2 7.5 12.88)"><rect x="2" y="5.88" width="11" height="7" fill="#DE886D"/><g id="left-shoulder" transform="rotate(0 2 9.88)"><rect id="left-hand" x="0" y="8.88" width="2" height="2" fill="#DE886D"/></g><g id="right-shoulder" transform="rotate(-18 13 9.88)"><rect id="right-hand" x="13" y="8.88" width="2" height="2" fill="#DE886D"/></g><rect x="4.12" y="7.98" width="1" height="1.6" fill="#000000"/><rect x="10.12" y="7.98" width="1" height="1.6" fill="#000000"/></g></g>
-<g id="wave-glint" transform="translate(24 62) scale(2)"><path fill="#ED9828" d="M-1-4h2v2h1v1h2v2H2v1H1v2h-2V2h-1V1h-2v-2h2v-1h1Z"/><path fill="#FFE67B" d="M-1-4h2v3h3v1H1v2h-2V0h-3v-1h3Z"/><path fill="#FFF6BD" d="M-1-1h2v2h-2Z"/></g>
-<g id="wave-spark" transform="translate(159 66) scale(4)"><path fill="#E47820" d="M-1-4h2v2h1v1h2v2H2v1H1v2h-2V2h-1V1h-2v-2h2v-1h1Z"/><path fill="#FFC42F" d="M-1-4h2v3h3v1H1v2h-2V0h-3v-1h3Z"/><path fill="#FFF6BD" d="M-1-1h2v2h-2Z"/></g>
-<path fill="#FFB32F" d="M132 44h6v6h-6Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="208" viewBox="0 0 192 208">
+  <title>Clawd waving 2</title>
+  <g transform="translate(21 34) scale(10)">
+    <path d="M3,12 h1 L4,15 h-1 Z" fill="#DE886D"/>
+    <path d="M5,12 h1 L6,15 h-1 Z" fill="#DE886D"/>
+    <path d="M9,12 h1 L10,15 h-1 Z" fill="#DE886D"/>
+    <path d="M11,12 h1 L12,15 h-1 Z" fill="#DE886D"/>
+    <g transform="translate(0 0) rotate(-3 7.5 12.6)">
+      <rect x="2" y="5.6" width="11" height="7" fill="#DE886D"/>
+      <g id="left-shoulder" transform="rotate(-9 2 9.6)">
+        <rect id="left-hand" x="0" y="8.6" width="2" height="2" fill="#DE886D"/>
+      </g>
+      <g id="right-shoulder" transform="rotate(-48 13 7.3)">
+        <rect id="right-hand" x="13" y="6.3" width="2" height="2" fill="#DE886D"/>
+      </g>
+      <rect x="4.2" y="7.5" width="1" height="2" fill="#000000"/>
+      <rect x="10.2" y="7.5" width="1" height="2" fill="#000000"/>
+    </g>
+  </g>
+  <g id="wave-glint" transform="translate(26 65) scale(2)">
+    <path fill="#ED9828" d="M-1-4h2v2h1v1h2v2H2v1H1v2h-2V2h-1V1h-2v-2h2v-1h1Z"/>
+    <path fill="#FFE67B" d="M-1-4h2v3h3v1H1v2h-2V0h-3v-1h3Z"/>
+    <path fill="#FFF6BD" d="M-1-1h2v2h-2Z"/>
+  </g>
+  <g id="wave-spark" transform="translate(163 61) scale(4)">
+    <path fill="#E47820" d="M-1-4h2v2h1v1h2v2H2v1H1v2h-2V2h-1V1h-2v-2h2v-1h1Z"/>
+    <path fill="#FFC42F" d="M-1-4h2v3h3v1H1v2h-2V0h-3v-1h3Z"/>
+    <path fill="#FFF6BD" d="M-1-1h2v2h-2Z"/>
+  </g>
+  <path fill="#FFB32F" d="M132 44h6v6h-6Z"/>
 </svg>

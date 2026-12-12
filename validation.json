@@ -1,109 +1,29 @@
 {
-  "api_png_sha256": "c9b4a00974e3ae1328aa1d85d51bbca333d72893629445cd9ed49f4de100625e",
-  "api_preflight_valid": true,
-  "rebuild_rgba_matches": true,
-  "website_lossless_animation_pixels_match": true,
-  "website_added_neutral_cell": [
-    0,
-    6
-  ],
   "dimensions": [
     1536,
     2288
   ],
   "animation_cells": 73,
-  "jump_lift_pixels": [
-    0,
-    36,
-    48,
-    36,
-    0
-  ],
-  "landing_upper_body_drop_px": 6,
-  "idle_fourth_frame_eye_height_fraction": 0.8,
-  "changed_cells": [
-    {
-      "row": 8,
-      "frame": 0
-    },
-    {
-      "row": 8,
-      "frame": 1
-    },
-    {
-      "row": 8,
-      "frame": 2
-    },
-    {
-      "row": 8,
-      "frame": 3
-    },
-    {
-      "row": 8,
-      "frame": 4
-    },
-    {
-      "row": 8,
-      "frame": 5
-    }
-  ],
-  "all_other_cells_identical": true,
-  "landing_eye_height_fraction": 0.8,
-  "oops_upper_edge_height_differences_px": [
-    0,
-    0,
-    0.6,
-    2.6,
-    4,
-    4,
-    1.8,
-    0
-  ],
-  "greeting_max_upper_body_translation_px": 3,
-  "greeting_max_tilt_degrees": 3,
-  "waiting_max_upper_body_translation_px": 5,
-  "waiting_max_tilt_degrees": 5,
-  "waiting_max_hand_rotation_degrees": 25,
-  "jump_eye_height_fractions": [
-    0.8,
-    1,
-    1,
-    1,
-    0.8
-  ],
-  "jump_outward_foot_tip_shift_px": [
-    0,
-    6,
-    9,
-    6,
-    0
-  ],
-  "sole_length_px": 10,
-  "jump_sole_angle_degrees": [
-    0,
-    14,
-    20,
-    14,
-    0
-  ],
-  "walking_max_raised_sole_angle_degrees": 0,
-  "walking_rows_pixel_identical_to_baseline": true,
-  "baseline_commit": "c758cc0fadb2cd2232c93ef6d932614ba96eceed",
-  "original_visible_pixels_preserved": false,
-  "look_cells_identical": 16,
   "minimum_edge_clearance_px": {
+    "idle": 20,
     "running-right": 8,
     "running-left": 8,
-    "waving": 12,
+    "waving": 13,
     "jumping": 8,
     "failed": 8,
-    "waiting": 15,
+    "waiting": 8,
     "running": 8,
     "review": 8,
     "look9": 8,
     "look10": 8
   },
+  "look_directions": 16,
   "walking_rows_mirrored": true,
-  "look_directions_preserved": 16,
-  "running_keyboard_and_sparks_preserved": true
+  "website_added_neutral_cell": [
+    0,
+    6
+  ],
+  "api_png_sha256": "0d1deeefe0c440576522e9e9060079f01f03a35d1a036ba8f2013698b8e6b4ea",
+  "codex_webp_sha256": "c7b5bc752cbd1d997ace5cd46b20604c3da60d3b4729800aa8fd5258de3e651e",
+  "website_webp_sha256": "3565e89ea2d0264c0ef8cc6037bc58b137a6653f7583f75891879c069fbf8e8e"
 }

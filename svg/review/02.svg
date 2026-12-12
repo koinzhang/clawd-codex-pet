@@ -1,14 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="192" height="208" viewBox="0 0 192 208"><title>Clawd review 2</title><g transform="translate(21 34) scale(10)"><path d="M3,12.5 h1 L4,15 h-1 Z" fill="#DE886D"/><path d="M5,12.5 h1 L6,15 h-1 Z" fill="#DE886D"/><path d="M9,12.5 h1 L10,15 h-1 Z" fill="#DE886D"/><path d="M11,12.5 h1 L12,15 h-1 Z" fill="#DE886D"/><g transform="translate(0 0)"><g id="review-upper"><rect x="2" y="6.25" width="11" height="6.75" fill="#DE886D"/><rect x="0" y="9" width="2" height="2" fill="#DE886D"/><rect x="13" y="9" width="2" height="2" fill="#DE886D"/></g></g></g>
-<g id="postal-cap" transform="translate(82 97) rotate(-4) scale(.78)">
-<path fill="#073F32" d="M-29-43H24v4h12v5h7v13h-5v6h-5V0h-66v-15h-6v-6h-5v-13h6v-5h9Z"/><path fill="#137E4D" d="M-29-39H24v4h11v5h4v7h-5v5h-68v-6h-6v-7h6v-4h5Z"/><path fill="#299C61" d="M-29-39H20v4h-41v4h-9v5h-10v-5h6v-4h5Z"/><path fill="#096342" d="M25-35h10v5h4v7h-5v5H16v-4h9Z"/>
-<path fill="#09563D" d="M-29-16h58v12h-58Z"/><path fill="#F5BD4B" d="M-28-13h56v3h-56Z"/><path fill="#082F2A" d="M-32-7H35v4h5v5H28v3h-45V2h-11v-4h-4Z"/><path fill="#11634B" d="M-25-6H31v3h5v2h-54v-2h-7Z"/>
-<g id="envelope-badge"><path fill="#063D30" d="M-13-34H13v20h-26Z"/><path fill="#FFCE57" d="M-10-31H10v14h-20Z"/><path fill="#FFF19B" d="M-10-31H10v3h-20Z"/><path fill="#885225" d="M-10-28h4v3h4v2h4v-2h4v-3h4v3H7v3H3v2h-6v-2h-4v-3h-3Z"/></g>
-</g>
-<g id="review-eyes" transform="translate(59 109)"><path fill="#000000" d="M0 0h10v19H0ZM52 0h10v19h-10Z"/></g>
-<g id="crossbody"><g id="shoulder-strap"><path fill="#0B4634" d="M41 126h7v4h8v4h8v3h10v3h10v3h10v3h10v3h10v3h10v7h-10v-3h-10v-3H94v-3H84v-3H74v-3H64v-3h-8v-4h-8v-4h-7Z"/><path fill="#197550" d="M41 126h7v4h8v4h8v3h10v3h10v3h10v3h10v3h10v3h10v4h-10v-3h-10v-3H94v-3H84v-3H74v-3H64v-3h-8v-4h-8v-4h-7Z"/></g></g>
-<g id="satchel" transform="translate(117 134)">
-<g id="satchel-rim"><path fill="#083E31" d="M0 5h4V0h56v5h4v27H0Z"/><path fill="#062E26" d="M5 4h53v11H5Z"/></g>
-<g id="unread-envelope" transform="translate(8 -21)"><path fill="#496882" d="M0 0h48v34H0Z"/><path fill="#FEFEFF" d="M4 4h40v26H4Z"/><path fill="#C9E1EC" d="M4 4h40v4h-6v4h-6v4H16v-4h-6V8H4Z"/><path fill="#6588A2" d="M4 6h6v4h7v4h5v3h4v-3h5v-4h7V6h6v5h-5v4h-6v4h-6v2h-6v-2h-6v-4H9v-4H4Z"/><path fill="#BCD4E4" d="M4 24h5v-4h6v4h-5v4H4ZM44 24h-5v-4h-6v4h5v4h6Z"/><g id="unread-dot" transform="translate(44 2)"><path fill="#FFFBF1" d="M-5-12H5v3h4v4h3V5H9v4H5v3H-5V9h-4V5h-3V-5h3v-4h4Z"/><path fill="#B4213A" d="M-5-9H5v3h4V5H6v4H-5V6h-4V-5h4Z"/><path fill="#FF414D" d="M-5-9H5v3h4V2H5v4H-5V4h-4V-5h4Z"/><path fill="#FF9C9A" d="M-5-6h5v4h-5Z"/></g></g>
-<g id="satchel-front"><path fill="#083E31" d="M0 8h64v29h-4v4H4v-4H0Z"/><path fill="#108350" d="M4 12h56v21h-4v4H8v-4H4Z"/><path fill="#095B41" d="M4 14h56v19h-5v4H8v-4h43v-7H10v-4H4Z"/><path fill="#083E31" d="M1 10h62v9h-5v5H6v-5H1Z"/><path fill="#229862" d="M4 9h56v7h-6v4H10v-4H4Z"/><path fill="#63C48C" d="M4 9h56v3H4Z"/><path fill="#083E31" d="M24 16h16v12H24Z"/><path fill="#FFD065" d="M27 18h10v7H27Z"/><path fill="#FFF3B1" d="M27 18h6v3h-6Z"/></g>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="208" viewBox="0 0 192 208">
+  <title>Clawd review 2</title>
+  <g transform="translate(21 34) scale(10)">
+    <path d="M3,12.5 h1 L4,15 h-1 Z" fill="#DE886D"/>
+    <path d="M5,12.5 h1 L6,15 h-1 Z" fill="#DE886D"/>
+    <path d="M9,12.5 h1 L10,15 h-1 Z" fill="#DE886D"/>
+    <path d="M11,12.5 h1 L12,15 h-1 Z" fill="#DE886D"/>
+    <g transform="translate(0 0)">
+      <g id="review-upper" transform="translate(0 -0.4)">
+        <rect x="2" y="6.25" width="11" height="6.75" fill="#DE886D"/>
+        <rect x="0" y="9" width="2" height="2" fill="#DE886D"/>
+        <rect x="13" y="9" width="2" height="2" fill="#DE886D"/>
+      </g>
+    </g>
+  </g>
+  <g id="postal-cap" transform="translate(81 93) rotate(-6) scale(.78)">
+    <path fill="#073F32" d="M-29-43H24v4h12v5h7v13h-5v6h-5V0h-66v-15h-6v-6h-5v-13h6v-5h9Z"/>
+    <path fill="#137E4D" d="M-29-39H24v4h11v5h4v7h-5v5h-68v-6h-6v-7h6v-4h5Z"/>
+    <path fill="#299C61" d="M-29-39H20v4h-41v4h-9v5h-10v-5h6v-4h5Z"/>
+    <path fill="#096342" d="M25-35h10v5h4v7h-5v5H16v-4h9Z"/>
+    <path fill="#09563D" d="M-29-16h58v12h-58Z"/>
+    <path fill="#F5BD4B" d="M-28-13h56v3h-56Z"/>
+    <path fill="#082F2A" d="M-32-7H35v4h5v5H28v3h-45V2h-11v-4h-4Z"/>
+    <path fill="#11634B" d="M-25-6H31v3h5v2h-54v-2h-7Z"/>
+    <g id="envelope-badge">
+      <path fill="#063D30" d="M-13-34H13v20h-26Z"/>
+      <path fill="#FFCE57" d="M-10-31H10v14h-20Z"/>
+      <path fill="#FFF19B" d="M-10-31H10v3h-20Z"/>
+      <path fill="#885225" d="M-10-28h4v3h4v2h4v-2h4v-3h4v3H7v3H3v2h-6v-2h-4v-3h-3Z"/>
+    </g>
+  </g>
+  <g id="review-eyes" transform="translate(60 104)">
+    <path fill="#000000" d="M0 0h10v19H0ZM52 0h10v19h-10Z"/>
+  </g>
+  <g id="crossbody" transform="translate(0 -4)">
+    <g id="shoulder-strap">
+      <path fill="#0B4634" d="M41 126h7v4h8v4h8v3h10v3h10v3h10v3h10v3h10v3h10v7h-10v-3h-10v-3H94v-3H84v-3H74v-3H64v-3h-8v-4h-8v-4h-7Z"/>
+      <path fill="#197550" d="M41 126h7v4h8v4h8v3h10v3h10v3h10v3h10v3h10v3h10v4h-10v-3h-10v-3H94v-3H84v-3H74v-3H64v-3h-8v-4h-8v-4h-7Z"/>
+    </g>
+  </g>
+  <g id="satchel" transform="translate(118 130)">
+    <g id="satchel-rim">
+      <path fill="#083E31" d="M0 5h4V0h56v5h4v27H0Z"/>
+      <path fill="#062E26" d="M5 4h53v11H5Z"/>
+    </g>
+    <g id="unread-envelope" transform="translate(8 -31)">
+      <path fill="#496882" d="M0 0h48v34H0Z"/>
+      <path fill="#FEFEFF" d="M4 4h40v26H4Z"/>
+      <path fill="#C9E1EC" d="M4 4h40v4h-6v4h-6v4H16v-4h-6V8H4Z"/>
+      <path fill="#6588A2" d="M4 6h6v4h7v4h5v3h4v-3h5v-4h7V6h6v5h-5v4h-6v4h-6v2h-6v-2h-6v-4H9v-4H4Z"/>
+      <path fill="#BCD4E4" d="M4 24h5v-4h6v4h-5v4H4ZM44 24h-5v-4h-6v4h5v4h6Z"/>
+      <g id="unread-dot" transform="translate(44 2)">
+        <path fill="#FFFBF1" d="M-4-9H4v2h3v3h2v8H7v3H4v2h-8V7h-3V4h-2v-8h2v-3h3Z"/>
+        <path fill="#B4213A" d="M-4-7h8v3h3v8H4v3h-8V4h-3v-8h3Z"/>
+        <path fill="#FF414D" d="M-4-7h8v3h3v5H4v3h-8V3h-3v-7h3Z"/>
+        <path fill="#FF9C9A" d="M-4-5h4v3h-4Z"/>
+      </g>
+    </g>
+    <g id="satchel-front">
+      <path fill="#083E31" d="M0 8h64v29h-4v4H4v-4H0Z"/>
+      <path fill="#108350" d="M4 12h56v21h-4v4H8v-4H4Z"/>
+      <path fill="#095B41" d="M4 14h56v19h-5v4H8v-4h43v-7H10v-4H4Z"/>
+      <path fill="#083E31" d="M1 10h62v9h-5v5H6v-5H1Z"/>
+      <path fill="#229862" d="M4 9h56v7h-6v4H10v-4H4Z"/>
+      <path fill="#63C48C" d="M4 9h56v3H4Z"/>
+      <path fill="#083E31" d="M24 16h16v12H24Z"/>
+      <path fill="#FFD065" d="M27 18h10v7H27Z"/>
+      <path fill="#FFF3B1" d="M27 18h6v3h-6Z"/>
+    </g>
+  </g>
 </svg>

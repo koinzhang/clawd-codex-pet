@@ -2,7 +2,21 @@
   "name": "clawd-codex-pet",
   "version": "1.0.0",
   "private": true,
-  "description": "SVG-crafted Clawd animation assets for Codex Pets",
-  "scripts": { "build": "node build.cjs" },
-  "dependencies": { "sharp": "0.35.4" }
+  "description": "A pixel-art Clawd companion for Codex with headphones, hover hearts and a postal satchel for unread results.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/koinzhang/clawd-codex-pet.git"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "preview": "node build.cjs && node scripts/preview.cjs",
+    "sync": "node build.cjs --sync",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "sharp": "0.35.4"
+  }
 }

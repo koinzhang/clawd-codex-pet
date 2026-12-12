@@ -1,7 +1,8 @@
 {
-  "id": "clawd-svg",
+  "id": "clawd--koinzhang",
   "displayName": "Clawd",
-  "description": "An unofficial Claude-inspired companion for Codex. https://github.com/godxxy1229/clawd-codex-pet",
+  "description": "Clawd 戴着耳机陪你写代码，鼠标悬停时跳起来送你一颗粉色爱心。有未读结果时，它会戴上绿色邮差帽，背着邮包来送信。",
+  "repository": "https://github.com/koinzhang/clawd-codex-pet",
   "spritesheetPath": "spritesheet.webp",
   "spriteVersionNumber": 2,
   "kind": "creature"
