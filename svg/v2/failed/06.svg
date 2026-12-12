@@ -17,7 +17,7 @@
       <polygon id="failed-right-eye" points="10,8.45 11,8.63 11,10.045 10,10.045" fill="#000000"/>
     </g>
   </g>
-  <g id="error-label" transform="translate(38 51) scale(4)" opacity="0.5">
+  <g id="error-label" shape-rendering="crispEdges" transform="translate(45 53) scale(3.5)" opacity="0.5">
     <defs>
       <g id="error-letters">
         <path transform="translate(0 0)" d="M0 0h5v1H1v2h3v1H1v2h4v1H0Z"/>
@@ -27,12 +27,12 @@
         <path transform="translate(24 0)" d="M0 0h4v1H1v2h3v1H3v1H2V4H1v3H0ZM4 1h1v2H4ZM3 5h1v1H3ZM4 6h1v1H4Z"/>
       </g>
     </defs>
-    <use href="#error-letters" fill="#8A2535" y=".5"/>
-    <use href="#error-letters" fill="#F24442"/>
+    <use href="#error-letters" fill="#A63B42" y=".5"/>
+    <use href="#error-letters" fill="#EE5047"/>
   </g>
   <g id="error-smoke" transform="translate(94 35) scale(3)" opacity="0.83">
-    <path fill="#8395A4" d="M-3 0h1v-1h3v1h1v2H1v1h-3V2h-1Z"/>
-    <path fill="#BACBD5" d="M-1-2h1v-1h3v1h1v3H3v1H0V1h-1Z"/>
-    <path fill="#E3F1F5" d="M0-2h2v1H1v1H0Z"/>
+    <path fill="#6D8BA0" d="M-3 0h1v-1h3v1h1v2H1v1h-3V2h-1Z"/>
+    <path fill="#BFD3DD" d="M-1-2h1v-1h3v1h1v3H3v1H0V1h-1Z"/>
+    <path fill="#DFEDF1" d="M0-2h2v1H1v1H0Z"/>
   </g>
 </svg>

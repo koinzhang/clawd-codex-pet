@@ -8,14 +8,14 @@
     "idle": 10,
     "running-right": 8,
     "running-left": 8,
-    "waving": 13,
+    "waving": 15,
     "jumping": 9,
     "failed": 9,
-    "waiting": 11,
+    "waiting": 17,
     "running": 9,
-    "review": 8,
-    "look9": 8,
-    "look10": 8,
+    "review": 13,
+    "look9": 15,
+    "look10": 16,
     "running-up": 9,
     "running-down": 19,
     "running-up-right": 10,
@@ -29,7 +29,7 @@
     0,
     6
   ],
-  "api_png_sha256": "5e561e0e1f7b7fb2ebd3bfa82eb218435be7dae9a932a52700e11cfdd53edcba",
-  "codex_webp_sha256": "f1cf1717f099351dd8a5fdb72d44785e45e225ca3e3e8680b394f406b8556c56",
-  "website_webp_sha256": "f1cf1717f099351dd8a5fdb72d44785e45e225ca3e3e8680b394f406b8556c56"
+  "api_png_sha256": "ac96e36899bf6e7b28ec983d8980566044886d7576ffe7e2f61f24b8c92972f9",
+  "codex_webp_sha256": "6dbfc29536d7c62736b67bacd085f2fe1b0f05f473d123e1bdeb3913ac418976",
+  "website_webp_sha256": "6dbfc29536d7c62736b67bacd085f2fe1b0f05f473d123e1bdeb3913ac418976"
 }

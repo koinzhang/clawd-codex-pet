@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="192" height="208" viewBox="0 0 192 208">
   <title>Clawd running-right 1</title>
   <g id="speed-lines" opacity="0.9">
-    <path fill="#8299AA" d="M13 102h22v5h-22Z"/>
-    <path fill="#A9BCC9" d="M10 114h16v4h-16Z"/>
+    <path fill="#6D8BA0" d="M13 102h22v5h-22Z"/>
+    <path fill="#91AABC" d="M10 114h16v4h-16Z"/>
   </g>
-  <g id="dust" transform="translate(32 173) scale(0.84)" opacity="0.9">
-    <path fill="#889EAD" d="M-10-3h4v-5H4v4h5v5h4v6h-23V4h-4v-7Z"/>
-    <path fill="#C6D5DE" d="M-10-4h4v-5H4v4h4v5h2v4h-20Z"/>
-    <path fill="#F3F8FF" d="M-6-8h8v3h-5v3h-3Z"/>
+  <g id="dust" transform="translate(32 173) scale(0.8)" opacity="0.9">
+    <path fill="#6D8BA0" d="M-10-3h4v-5H4v4h5v5h4v6h-23V4h-4v-7Z"/>
+    <path fill="#BFD3DD" d="M-10-4h4v-5H4v4h4v5h2v4h-20Z"/>
+    <path fill="#FFFCF5" d="M-6-8h8v3h-5v3h-3Z"/>
   </g>
   <g transform="translate(4 -6)" fill="#DE886D">
     <g id="stride">

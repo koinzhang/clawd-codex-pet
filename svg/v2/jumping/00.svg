@@ -17,7 +17,7 @@
       <rect x="10" y="9" width="1" height="1.3" fill="#000000"/>
     </g>
   </g>
-  <g id="jump-shadow" transform="translate(42 186)" opacity="0.24">
-    <path fill="#393043" d="M0 0h108v6H0Z"/>
+  <g id="jump-shadow" transform="translate(46 186)" opacity="0.24">
+    <path fill="#2E414F" d="M0 0h100v5H0Z"/>
   </g>
 </svg>

@@ -8,14 +8,14 @@
     "idle": 10,
     "running-right": 8,
     "running-left": 8,
-    "waving": 13,
+    "waving": 15,
     "jumping": 8,
     "failed": 8,
-    "waiting": 8,
+    "waiting": 14,
     "running": 8,
-    "review": 8,
-    "look9": 8,
-    "look10": 8
+    "review": 13,
+    "look9": 15,
+    "look10": 16
   },
   "look_directions": 16,
   "walking_rows_mirrored": true,
@@ -23,7 +23,7 @@
     0,
     6
   ],
-  "api_png_sha256": "15d6ec0d1577971ae40a6fb13c9d85e82807756d14672c5a76da718863f7cded",
-  "codex_webp_sha256": "8e6ef901336a3269730b22065bd1b3d924224d46fec172cc092fca5db153c04b",
-  "website_webp_sha256": "91ac6c9b6f6f8bb2556d1e6e72d05c28d4be4741a164a556d6a2b3460d312190"
+  "api_png_sha256": "0d308958ffd66eb767a429513c9a37c7f148619071e5690ad221189e4fc9d8b9",
+  "codex_webp_sha256": "989345da6a039fe49b52c1b6c2188f21a103af7520acc2d4f27c67b2492b86e0",
+  "website_webp_sha256": "5ab554c88d45ba591cb4109dcfed13e0b06980954aacdfde3777e02696032ad0"
 }

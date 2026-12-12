@@ -17,16 +17,16 @@
       <rect x="10" y="9.25" width="1" height="0.4" fill="#000000"/>
     </g>
   </g>
-  <g id="doze">
+  <g id="doze" shape-rendering="crispEdges">
     <defs>
       <g id="sleep-z">
-        <path fill="#5554AD" d="M0 1h7v2H6v1H5v1H4v1H3v1H7v2H0V7h1V6h1V5h1V4h1V3H0Z"/>
-        <path fill="#8D8BFA" d="M0 0h7v2H6v1H5v1H4v1H3v1H7v2H0V6h1V5h1V4h1V3h1V2H0Z"/>
-        <path fill="#C5D7FF" d="M0 0h5v1H0ZM1 6h2v1H1Z"/>
+        <path fill="#455F71" d="M0 1h7v2H6v1H5v1H4v1H3v1H7v2H0V7h1V6h1V5h1V4h1V3H0Z"/>
+        <path fill="#759AB4" d="M0 0h7v2H6v1H5v1H4v1H3v1H7v2H0V6h1V5h1V4h1V3h1V2H0Z"/>
+        <path fill="#BFE7F4" d="M0 0h5v1H0ZM1 6h2v1H1Z"/>
       </g>
     </defs>
-    <use href="#sleep-z" transform="translate(102 69) scale(2)" opacity="0.82"/>
+    <use href="#sleep-z" transform="translate(99 65) scale(2.25)" opacity="0.82"/>
     <use href="#sleep-z" transform="translate(122 46) scale(3)"/>
-    <use href="#sleep-z" transform="translate(150 16) scale(4)"/>
+    <use href="#sleep-z" transform="translate(150 18) scale(3.5)"/>
   </g>
 </svg>
