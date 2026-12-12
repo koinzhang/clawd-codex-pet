@@ -1,5 +1,5 @@
 {
-  "api_png_sha256": "2f1de0240b3f77b4d86362a14501cc858d013e206a11d92eeaaf75029497cfb5",
+  "api_png_sha256": "c9b4a00974e3ae1328aa1d85d51bbca333d72893629445cd9ed49f4de100625e",
   "api_preflight_valid": true,
   "rebuild_rgba_matches": true,
   "website_lossless_animation_pixels_match": true,
@@ -22,46 +22,6 @@
   "landing_upper_body_drop_px": 6,
   "idle_fourth_frame_eye_height_fraction": 0.8,
   "changed_cells": [
-    {
-      "row": 4,
-      "frame": 1
-    },
-    {
-      "row": 4,
-      "frame": 2
-    },
-    {
-      "row": 4,
-      "frame": 3
-    },
-    {
-      "row": 4,
-      "frame": 4
-    },
-    {
-      "row": 7,
-      "frame": 0
-    },
-    {
-      "row": 7,
-      "frame": 1
-    },
-    {
-      "row": 7,
-      "frame": 2
-    },
-    {
-      "row": 7,
-      "frame": 3
-    },
-    {
-      "row": 7,
-      "frame": 4
-    },
-    {
-      "row": 7,
-      "frame": 5
-    },
     {
       "row": 8,
       "frame": 0
@@ -128,7 +88,7 @@
   ],
   "walking_max_raised_sole_angle_degrees": 0,
   "walking_rows_pixel_identical_to_baseline": true,
-  "baseline_commit": "dc277d33ae03a4ecfb13064b192715d5f68bac41",
+  "baseline_commit": "c758cc0fadb2cd2232c93ef6d932614ba96eceed",
   "original_visible_pixels_preserved": false,
   "look_cells_identical": 16,
   "minimum_edge_clearance_px": {
