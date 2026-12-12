@@ -1,5 +1,5 @@
 {
-  "api_png_sha256": "e2670ee611b532958666904800ee98b58318c5db832a82e3c323c75d046bd0a5",
+  "api_png_sha256": "dc1bddb12b09d1adbb4a7859ae644be6a8463338af88cac3ba287d3a9b87dd53",
   "api_preflight_valid": true,
   "rebuild_rgba_matches": true,
   "website_lossless_animation_pixels_match": true,
@@ -23,6 +23,82 @@
   "idle_fourth_frame_eye_height_fraction": 0.8,
   "changed_cells": [
     {
+      "row": 1,
+      "frame": 0
+    },
+    {
+      "row": 1,
+      "frame": 1
+    },
+    {
+      "row": 1,
+      "frame": 2
+    },
+    {
+      "row": 1,
+      "frame": 3
+    },
+    {
+      "row": 1,
+      "frame": 4
+    },
+    {
+      "row": 1,
+      "frame": 5
+    },
+    {
+      "row": 1,
+      "frame": 6
+    },
+    {
+      "row": 1,
+      "frame": 7
+    },
+    {
+      "row": 2,
+      "frame": 0
+    },
+    {
+      "row": 2,
+      "frame": 1
+    },
+    {
+      "row": 2,
+      "frame": 2
+    },
+    {
+      "row": 2,
+      "frame": 3
+    },
+    {
+      "row": 2,
+      "frame": 4
+    },
+    {
+      "row": 2,
+      "frame": 5
+    },
+    {
+      "row": 2,
+      "frame": 6
+    },
+    {
+      "row": 2,
+      "frame": 7
+    },
+    {
+      "row": 3,
+      "frame": 1
+    },
+    {
+      "row": 3,
+      "frame": 2
+    },
+    {
+      "row": 3,
+      "frame": 3
+    },
+    {
       "row": 4,
       "frame": 1
     },
@@ -33,6 +109,174 @@
     {
       "row": 4,
       "frame": 3
+    },
+    {
+      "row": 4,
+      "frame": 4
+    },
+    {
+      "row": 5,
+      "frame": 0
+    },
+    {
+      "row": 5,
+      "frame": 1
+    },
+    {
+      "row": 5,
+      "frame": 2
+    },
+    {
+      "row": 5,
+      "frame": 3
+    },
+    {
+      "row": 5,
+      "frame": 4
+    },
+    {
+      "row": 5,
+      "frame": 5
+    },
+    {
+      "row": 5,
+      "frame": 6
+    },
+    {
+      "row": 5,
+      "frame": 7
+    },
+    {
+      "row": 6,
+      "frame": 0
+    },
+    {
+      "row": 6,
+      "frame": 1
+    },
+    {
+      "row": 6,
+      "frame": 2
+    },
+    {
+      "row": 6,
+      "frame": 3
+    },
+    {
+      "row": 6,
+      "frame": 4
+    },
+    {
+      "row": 6,
+      "frame": 5
+    },
+    {
+      "row": 7,
+      "frame": 0
+    },
+    {
+      "row": 7,
+      "frame": 1
+    },
+    {
+      "row": 7,
+      "frame": 2
+    },
+    {
+      "row": 7,
+      "frame": 3
+    },
+    {
+      "row": 7,
+      "frame": 4
+    },
+    {
+      "row": 7,
+      "frame": 5
+    },
+    {
+      "row": 8,
+      "frame": 1
+    },
+    {
+      "row": 8,
+      "frame": 2
+    },
+    {
+      "row": 8,
+      "frame": 3
+    },
+    {
+      "row": 8,
+      "frame": 4
+    },
+    {
+      "row": 8,
+      "frame": 5
+    },
+    {
+      "row": 9,
+      "frame": 0
+    },
+    {
+      "row": 9,
+      "frame": 1
+    },
+    {
+      "row": 9,
+      "frame": 2
+    },
+    {
+      "row": 9,
+      "frame": 3
+    },
+    {
+      "row": 9,
+      "frame": 4
+    },
+    {
+      "row": 9,
+      "frame": 5
+    },
+    {
+      "row": 9,
+      "frame": 6
+    },
+    {
+      "row": 9,
+      "frame": 7
+    },
+    {
+      "row": 10,
+      "frame": 0
+    },
+    {
+      "row": 10,
+      "frame": 1
+    },
+    {
+      "row": 10,
+      "frame": 2
+    },
+    {
+      "row": 10,
+      "frame": 3
+    },
+    {
+      "row": 10,
+      "frame": 4
+    },
+    {
+      "row": 10,
+      "frame": 5
+    },
+    {
+      "row": 10,
+      "frame": 6
+    },
+    {
+      "row": 10,
+      "frame": 7
     }
   ],
   "all_other_cells_identical": true,
@@ -75,5 +319,22 @@
     0
   ],
   "walking_max_raised_sole_angle_degrees": 0,
-  "walking_rows_pixel_identical_to_baseline": true
+  "walking_rows_pixel_identical_to_baseline": false,
+  "baseline_commit": "909498d54480f766f0f215ce41fa37cda6b4700d",
+  "original_visible_pixels_preserved": true,
+  "look_cells_identical": 0,
+  "minimum_edge_clearance_px": {
+    "running-right": 8,
+    "running-left": 8,
+    "waving": 12,
+    "jumping": 8,
+    "failed": 8,
+    "waiting": 15,
+    "running": 8,
+    "review": 11,
+    "look9": 8,
+    "look10": 8
+  },
+  "walking_rows_mirrored": true,
+  "look_directions_preserved": 16
 }
