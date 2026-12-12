@@ -3,7 +3,7 @@
   "columns": 8,
   "neutral": { "row": 0, "column": 6, "include_in_local": false },
   "rows": [
-    {"state": "idle", "durations_ms": [280, 110, 110, 140, 140, 320]},
+    {"state": "idle", "durations_ms": [1680, 660, 660, 840, 840, 1920]},
     {"state": "running-right", "durations_ms": [120, 120, 120, 120, 120, 120, 120, 220]},
     {"state": "running-left", "mirror_of": "running-right"},
     {"state": "waving", "durations_ms": [140, 140, 140, 280]},

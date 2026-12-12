@@ -13,8 +13,8 @@
       <g id="right-shoulder" transform="rotate(1.5 13 10.08)">
         <rect id="right-hand" x="13" y="9.08" width="2" height="2" fill="#DE886D"/>
       </g>
-      <rect x="4" y="8.08" width="1" height="2" fill="#000000"/>
-      <rect x="10" y="8.08" width="1" height="2" fill="#000000"/>
+      <rect x="4" y="8.85" width="1" height="1.15" fill="#000000"/>
+      <rect x="10" y="8.85" width="1" height="1.15" fill="#000000"/>
     </g>
   </g>
 </svg>

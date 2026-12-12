@@ -5,7 +5,7 @@
   ],
   "animation_cells": 73,
   "minimum_edge_clearance_px": {
-    "idle": 20,
+    "idle": 10,
     "running-right": 8,
     "running-left": 8,
     "waving": 13,
@@ -23,7 +23,7 @@
     0,
     6
   ],
-  "api_png_sha256": "0d1deeefe0c440576522e9e9060079f01f03a35d1a036ba8f2013698b8e6b4ea",
-  "codex_webp_sha256": "c7b5bc752cbd1d997ace5cd46b20604c3da60d3b4729800aa8fd5258de3e651e",
-  "website_webp_sha256": "3565e89ea2d0264c0ef8cc6037bc58b137a6653f7583f75891879c069fbf8e8e"
+  "api_png_sha256": "15d6ec0d1577971ae40a6fb13c9d85e82807756d14672c5a76da718863f7cded",
+  "codex_webp_sha256": "8e6ef901336a3269730b22065bd1b3d924224d46fec172cc092fca5db153c04b",
+  "website_webp_sha256": "91ac6c9b6f6f8bb2556d1e6e72d05c28d4be4741a164a556d6a2b3460d312190"
 }
