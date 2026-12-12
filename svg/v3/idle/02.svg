@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="192" height="208" viewBox="0 0 192 208">
   <title>Clawd idle 2</title>
   <g transform="translate(21 34) scale(10)">
-    <path d="M3,12.58 h1 L4,15 h-1 Z" fill="#DE886D"/>
-    <path d="M5,12.58 h1 L6,15 h-1 Z" fill="#DE886D"/>
-    <path d="M9,12.58 h1 L10,15 h-1 Z" fill="#DE886D"/>
-    <path d="M11,12.58 h1 L12,15 h-1 Z" fill="#DE886D"/>
+    <path d="M3,12.82 h1 L4,15 h-1 Z" fill="#DE886D"/>
+    <path d="M5,12.82 h1 L6,15 h-1 Z" fill="#DE886D"/>
+    <path d="M9,12.82 h1 L10,15 h-1 Z" fill="#DE886D"/>
+    <path d="M11,12.82 h1 L12,15 h-1 Z" fill="#DE886D"/>
     <g transform="translate(0 0)">
-      <rect x="2" y="6.08" width="11" height="7" fill="#DE886D"/>
-      <g id="left-shoulder" transform="rotate(6 2 10.08)">
-        <rect id="left-hand" x="0" y="9.08" width="2" height="2" fill="#DE886D"/>
+      <rect x="2" y="6.32" width="11" height="7" fill="#DE886D"/>
+      <g id="left-shoulder" transform="rotate(-7 2 10.32)">
+        <rect id="left-hand" x="0" y="9.32" width="2" height="2" fill="#DE886D"/>
       </g>
-      <g id="right-shoulder" transform="rotate(-6 13 10.08)">
-        <rect id="right-hand" x="13" y="9.08" width="2" height="2" fill="#DE886D"/>
+      <g id="right-shoulder" transform="rotate(7 13 10.32)">
+        <rect id="right-hand" x="13" y="9.32" width="2" height="2" fill="#DE886D"/>
       </g>
-      <rect x="4" y="8.55" width="1" height="1.45" fill="#000000"/>
-      <rect x="10" y="8.55" width="1" height="1.45" fill="#000000"/>
+      <rect x="4" y="9.489" width="1" height="0.42" fill="#000000"/>
+      <rect x="10" y="9.489" width="1" height="0.42" fill="#000000"/>
     </g>
   </g>
   <g id="doze" shape-rendering="crispEdges">
@@ -25,7 +25,7 @@
         <path fill="#BFE7F4" d="M0 0h5v1H0ZM1 6h2v1H1Z"/>
       </g>
     </defs>
-    <use href="#sleep-z" transform="translate(129 36) scale(2.25)" opacity="0.44"/>
-    <use href="#sleep-z" transform="translate(158 10) scale(3)" opacity="0.6"/>
+    <use href="#sleep-z" transform="translate(119 54) scale(2.25)" opacity="0.89"/>
+    <use href="#sleep-z" transform="translate(142 29) scale(3)"/>
   </g>
 </svg>
