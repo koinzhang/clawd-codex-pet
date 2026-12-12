@@ -12,6 +12,8 @@
   },
   "scripts": {
     "build": "node build.cjs",
+    "build:v2": "node build.cjs v2",
+    "build:v3": "node build.cjs v3",
     "preview": "node build.cjs && node scripts/preview.cjs",
     "sync": "node build.cjs --sync",
     "test": "node --test"

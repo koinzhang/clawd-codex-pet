@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="208" viewBox="0 0 192 208">
+  <title>Clawd running-down-right 0</title>
+  <g id="speed-lines" opacity="1">
+    <path fill="#8299AA" d="M37 92h7v6h-7ZM32 87h7v6h-7ZM27 82h7v6h-7ZM22 77h7v6h-7Z"/>
+    <path fill="#A9BCC9" d="M51 76h7v6h-7ZM46 71h7v6h-7ZM41 66h7v6h-7Z"/>
+  </g>
+  <g id="dust" transform="translate(35 62) scale(0.65)">
+    <path fill="#889EAD" d="M-10-3h4v-5H4v4h5v5h4v6h-23V4h-4v-7Z"/>
+    <path fill="#C6D5DE" d="M-10-4h4v-5H4v4h4v5h2v4h-20Z"/>
+    <path fill="#F3F8FF" d="M-6-8h8v3h-5v3h-3Z"/>
+  </g>
+  <g transform="translate(3 3)" fill="#DE886D">
+    <g id="stride">
+      <path d="M51 158h10l0 23h-10Z"/>
+      <path d="M71 158h10l-6 26h-10Z"/>
+      <path d="M111 158h10l-10 26h-10Z"/>
+      <path d="M131 158h10l4 23h-10Z"/>
+    </g>
+    <g id="torso" transform="rotate(5 96 132)">
+      <rect x="41" y="94" width="110" height="70"/>
+      <rect x="21" y="137" width="21" height="20"/>
+      <rect x="150" y="111" width="21" height="20"/>
+      <path fill="#000000" d="M72 126h10v20h-10ZM132 126h10v20h-10Z"/>
+    </g>
+  </g>
+</svg>

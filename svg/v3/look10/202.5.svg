@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="208" viewBox="0 0 192 208">
+  <title>Clawd look 202.5</title>
+  <g transform="translate(21 34) scale(10)">
+    <path d="M2.923,12.5 h1 L4,15 h-1 Z" fill="#DE886D"/>
+    <path d="M4.923,12.5 h1 L6,15 h-1 Z" fill="#DE886D"/>
+    <path d="M8.923,12.5 h1 L10,15 h-1 Z" fill="#DE886D"/>
+    <path d="M10.923,12.5 h1 L12,15 h-1 Z" fill="#DE886D"/>
+    <g transform="translate(-0.077 0)">
+      <rect x="2" y="6" width="11" height="7" fill="#DE886D"/>
+      <rect x="0" y="9" width="2" height="2" fill="#DE886D"/>
+      <rect x="13" y="9" width="2" height="2" fill="#DE886D"/>
+      <rect x="3.369" y="10.024" width="1" height="2" fill="#000000"/>
+      <rect x="9.369" y="10.024" width="1" height="2" fill="#000000"/>
+    </g>
+  </g>
+  <g id="gaze-glint" transform="translate(66 192)">
+    <path fill="#D99230" d="M-2-8H2v4h2v2h3v4H4v2H2v4h-4V4h-2V2h-3v-4h3v-2h2Z"/>
+    <path fill="#FFDC74" d="M-2-8H2v6h5v3H2v4h-4V1h-5v-3h5Z"/>
+    <path fill="#FFF6CC" d="M-2-2h4v4h-4Z"/>
+  </g>
+</svg>

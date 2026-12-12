@@ -1,0 +1,18 @@
+{
+  "cell": [192, 208],
+  "columns": 8,
+  "neutral": { "row": 0, "column": 6, "include_in_local": false },
+  "rows": [
+    {"state": "idle", "durations_ms": [280, 110, 110, 140, 140, 320]},
+    {"state": "running-right", "durations_ms": [120, 120, 120, 120, 120, 120, 120, 220]},
+    {"state": "running-left", "mirror_of": "running-right"},
+    {"state": "waving", "durations_ms": [140, 140, 140, 280]},
+    {"state": "jumping", "durations_ms": [140, 140, 140, 140, 280]},
+    {"state": "failed", "durations_ms": [140, 140, 140, 140, 140, 140, 140, 240]},
+    {"state": "waiting", "durations_ms": [150, 150, 150, 150, 150, 260]},
+    {"state": "running", "durations_ms": [120, 120, 120, 120, 120, 220]},
+    {"state": "review", "durations_ms": [150, 150, 150, 150, 150, 280]},
+    {"state": "look9", "angles": [0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5], "offsets": [[0, 0], [0, 0], [-1, 0], [-1, 0], [-1, 0], [-1, 0], [-1, 0], [0, 0]]},
+    {"state": "look10", "angles": [180, 202.5, 225, 247.5, 270, 292.5, 315, 337.5], "offsets": [[0, 0], [0, 0], [1, 0], [1, 0], [1, 0], [1, 0], [1, 0], [0, 0]]}
+  ]
+}

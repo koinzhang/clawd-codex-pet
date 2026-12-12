@@ -2,61 +2,88 @@
 
 Clawd 戴着耳机陪你写代码。鼠标悬停时，它会跳起来送你一颗粉色爱心。有未读结果时，它就换上绿色邮差帽，从邮包里掏出一封信。
 
-| 正在工作 | 鼠标悬停 | 有未读结果 | 等待输入 |
-| :---: | :---: | :---: | :---: |
-| ![耳机、音符和敲击火花](previews/running.gif) | ![跳跃和粉色爱心](previews/jumping.gif) | ![绿色邮差帽和未读信封](previews/review.gif) | ![翻转的沙漏](previews/waiting.gif) |
+| 版本 | 显示名 | 移动方向 | 每个动作 | 图集 | 预览 |
+| --- | --- | ---: | ---: | --- | --- |
+| V2 稳定版 | Clawd | 左右 | 4～8 帧 | 1536 × 2288 | [动作](previews/v2/all-states.gif) · [完整图集](previews/v2/spritesheet.png) |
+| V3 实验版 | Clawd V3 | 八方向 | 4 帧 | 1536 × 3536 | [动作](previews/v3/all-states.gif) · [完整图集](previews/v3/spritesheet.png) |
 
-[九种动作预览](previews/all-states.gif) · [十六方向视线](previews/look-loop.gif) · [完整图集](spritesheet.png)
+两个版本每格都是 192 × 208 像素，都支持 [16 个视线方向](previews/v3/look-loop.gif)。V3 新增的六行分别用于向上、向下、右上、左上、右下和左下跑动。
 
-## 从本仓库安装
+| V2 与 V3 同步播放 | V3 八方向移动 |
+| :---: | :---: |
+| ![打字、送信、跳跃、等待和失败的双版本对比](previews/v2-v3.gif) | ![八种跑动姿势按移动方向排列](previews/v3/directions.gif) |
 
-本 fork 使用独立 ID `clawd--koinzhang`，显示名为 `Clawd`。安装前请确认你使用的是 [koinzhang/clawd-codex-pet](https://github.com/koinzhang/clawd-codex-pet) 的代码。
+## 构建和安装
 
 在仓库根目录使用 Node.js 20.9 或更高版本和 npm 构建。
 
 ```sh
 npm ci
 npm run build
+npm test
 ```
-
-首次安装到 macOS 或 Linux 的本地 Codex 宠物目录时，运行以下命令。目标目录已存在时，第二个 `mkdir` 会停止复制，保留已有文件。
-
-```sh
-pets_dir="${CODEX_HOME:-$HOME/.codex}/pets"
-pet_dir="$pets_dir/clawd--koinzhang"
-mkdir -p "$pets_dir" &&
-  mkdir "$pet_dir" &&
-  cp build/codex/pet.json build/codex/spritesheet.webp "$pet_dir/"
-```
-
-在 Codex 的宠物设置里选择 Clawd。可通过含有「绿色邮差帽」的描述识别这个版本。上述命令只写入本地目录，已迁移到账号的同名宠物不会随之更新。
-
-## 修改动画
-
-- 在 [svg/](svg/) 中编辑独立的 SVG 帧。动作帧从 `00.svg` 开始编号。左跑由 `running-right` 水平镜像生成。
-- [animation.json](animation.json) 定义行号、帧数、每帧时长和视线偏移。第 9、10 行的 SVG 以角度命名，从正上方开始，每次顺时针转 22.5°。
-- [package/pet.json](package/pet.json) 维护宠物 ID、显示名和描述。两个包共用这份清单。自定义字段 `repository` 记录源码仓库地址，Codex 界面不会显示该链接。
 
 | 命令 | 作用 |
 | --- | --- |
-| `npm run build` | 渲染 SVG，校验图集，把结果写入 `build/` |
-| `npm run preview` | 重新构建，在 `build/previews/` 生成各动作、视线循环和总览 GIF |
-| `npm run sync` | 校验通过后更新仓库中的 `spritesheet.png`、`package/spritesheet.webp` 和 `validation.json` |
-| `npm test` | 从源码重建，核对已跟踪的图集和报告，测试布局、镜像、空帧及边缘像素检查 |
+| `npm run build` | 自动发现 `config/vN.json`，逐个构建并校验所有版本 |
+| `npm run build:v2`、`npm run build:v3` | 只构建选定版本，也可以运行 `npm run build -- v3` |
+| `npm run preview` | 重新构建，生成 `build/vN/previews/` 的动图和 `build/v2-v3.gif` |
+| `npm run sync` | 更新各版本的分发 WebP、预览 PNG 和校验报告。用 `npm run sync -- v3` 限定版本 |
+| `npm test` | 从 SVG 重建，校验已跟踪的产物、清单、行序、视线、边界和镜像 |
 
-修改动画后，先看 `build/previews/` 里的动图，再运行 `npm run sync` 和 `npm test`。需要更新 README 预览时，把对应的 GIF 从 `build/previews/` 复制到 `previews/`。历史对比图保留各次修改时的画面。
+### 并行安装
 
-## 图集格式
+两个版本使用不同目录和 ID。首次在 macOS 或 Linux 本地安装时，在已构建的仓库根目录执行以下命令。已有目录会保留。
 
-v2 图集为 1536 × 2288 像素，分成 8 列、11 行，每格 192 × 208 像素。9 种动作共 57 帧，另有 16 个视线方向。
+```sh
+pets_dir="${CODEX_HOME:-$HOME/.codex}/pets"
+mkdir -p "$pets_dir" &&
+for version in v2 v3; do
+  src="build/$version/codex"
+  id=$(node -p "require('./$src/pet.json').id") || break
+  if [ -e "$pets_dir/$id" ]; then
+    echo "Skipping existing $id"
+    continue
+  fi
+  mkdir "$pets_dir/$id" && cp "$src/pet.json" "$src/spritesheet.webp" "$pets_dir/$id/" || break
+done
+```
 
-| 构建产物 | 用途 |
+在 Codex 宠物设置中选择 Clawd（`clawd--koinzhang`）或 Clawd V3（`clawd-v3--koinzhang`）。本地文件不会自动更新已迁移到账号的宠物。
+
+### 产物和路径迁移
+
+原先的 `build/codex/` 已迁至 `build/v2/codex/`，原先的 `package/pet.json` 已迁至 [package/v2/pet.json](package/v2/pet.json)。在下表中将 `vN` 换成具体版本号。
+
+| 路径 | 内容 |
 | --- | --- |
-| `build/codex/` | 本地安装包，包含清单和无损 WebP。73 个有效格，其余 15 格透明 |
-| `build/spritesheet.png` | 与本地安装包逐像素一致的透明 PNG |
-| `build/pet.json` 和 `build/spritesheet.webp` | 社区网站格式，按从 0 开始的索引，在第 0 行第 6 列多放一帧静止姿势 |
-| `build/validation.json` | 当前构建的图集尺寸、有效格数、最小边距及文件 SHA-256 |
+| `build/vN/codex/` | 本地安装用的清单和无损 WebP |
+| `build/vN/` | 分发清单和 WebP、本地图集 PNG、校验报告 |
+| `package/vN/` | 仓库中的源清单和分发 WebP。自定义 `repository` 字段记录源码地址 |
+| `previews/vN/` | 完整 PNG 和动图。V2 的历史对比图保留当时的画面 |
+| `validation/vN.json` | 动作和视线格数、最小边距、文件 SHA-256 |
+
+行列从 0 开始。中性视线位于第 0 行第 6 列，内容与待机首帧相同。
+
+- V2 本地包保持原有 73 格，分发包另含中性视线。
+- V3 本地包和分发包相同，包含 60 格动作、16 格视线和 1 格中性视线。其余 59 格透明。
+
+## 修改动画
+
+1. 编辑 [svg/v2/](svg/v2/) 或 [svg/v3/](svg/v3/) 下的 SVG。两套源文件独立，构建时只读当前版本的素材。
+2. 在 [config/v2.json](config/v2.json) 或 [config/v3.json](config/v3.json) 核对行序。配置数组顺序就是图集行号。动作从 `00.svg` 开始编号，`durations_ms` 的长度决定帧数。镜像行通过 `mirror_of` 复用本版本原方向的帧序和时长。
+3. 视线行使用角度文件名。从正上方开始顺时针每隔 22.5° 一帧，`offsets` 是对应的像素偏移。预览时长由仓库配置控制，实际播放由 Codex 客户端控制。
+4. 运行 `npm run preview` 检查动作。确认后运行 `npm run sync` 和 `npm test`。更新文档动图时，将相应 GIF 从 `build/vN/previews/` 复制到 `previews/vN/`，以及将 `build/v2-v3.gif` 复制到 `previews/`。
+
+## 新增图集版本
+
+例如未来 Codex 公布 V4 规格后，按以下步骤添加版本。
+
+1. 根据新规格创建 `config/v4.json`，定义格子尺寸、列数、中性视线位置和每行内容。
+2. 在 `svg/v4/` 放置完整独立的源文件。在 `package/v4/pet.json` 设置独立 ID、显示名和 `spriteVersionNumber`。
+3. 运行 `npm run build -- v4`。构建器自动按版本选择素材和输出目录，无需先添加 npm 别名。若新版引入新的布局规则，再扩展布局解析和校验。
+4. 在 `test/atlas.test.cjs` 中补充新版的格式约束，生成并核对预览和分发产物。
 
 ## 来源与授权
 
-本项目基于 [godxxy1229/clawd-codex-pet](https://github.com/godxxy1229/clawd-codex-pet) 的 SVG 动画制作。Clawd 角色版权归 [Anthropic](https://www.anthropic.com) 所有。这是非官方作品，使用前请阅读[原作权利声明](ARTWORK-NOTICE.txt)。
+本项目是 [koinzhang/clawd-codex-pet](https://github.com/koinzhang/clawd-codex-pet)，基于 [godxxy1229/clawd-codex-pet](https://github.com/godxxy1229/clawd-codex-pet) 的 SVG 动画制作。Clawd 角色版权归 [Anthropic](https://www.anthropic.com) 所有。这是非官方作品，使用前请阅读[原作权利声明](ARTWORK-NOTICE.txt)。

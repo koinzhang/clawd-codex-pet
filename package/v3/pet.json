@@ -1,0 +1,9 @@
+{
+  "id": "clawd-v3--koinzhang",
+  "displayName": "Clawd V3",
+  "description": "Clawd 能朝八个方向奔跑，戴着耳机陪你写代码。鼠标悬停时送你一颗粉色爱心，有未读结果时戴上绿色邮差帽来送信。",
+  "repository": "https://github.com/koinzhang/clawd-codex-pet",
+  "spritesheetPath": "spritesheet.webp",
+  "spriteVersionNumber": 3,
+  "kind": "creature"
+}

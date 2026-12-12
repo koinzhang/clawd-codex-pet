@@ -1,14 +1,13 @@
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
-const { animation, cell, columns, neutral, raw, sharp } = require('./atlas.cjs');
+const { sharp } = require('./atlas.cjs');
 
-function inspect(atlas) {
+function inspect({ cell, columns, rows, raw, neutral }, atlas) {
   const margins = {};
   let occupied = 0;
-  for (let row = 0; row < raw.height / cell.height; row++) {
-    const state = animation.rows[row]?.state ?? 'look' + row;
-    const count = animation.rows[row]?.frames ?? columns;
+  for (const { row, state, count, mirrorRow } of rows) {
     for (let col = 0; col < columns; col++) {
+      const isNeutral = neutral.include_in_local && row === neutral.row && col === neutral.column;
       let margin = Infinity;
       for (let y = 0; y < cell.height; y++) {
         const start = (row * cell.height + y) * raw.width + col * cell.width;
@@ -17,12 +16,18 @@ function inspect(atlas) {
           if (atlas[p + 3]) {
             margin = Math.min(margin, x, y, cell.width - x - 1, cell.height - y - 1);
           }
-          if (row === 1) {
-            const mirror = p + (cell.height * raw.width + cell.width - 1 - 2 * x) * raw.channels;
-            assert.equal(atlas.readUInt32LE(p), atlas.readUInt32LE(mirror), 'Running poses differ');
+          if (isNeutral) {
+            const source = (y * raw.width + x) * raw.channels;
+            assert.equal(atlas.readUInt32LE(p), atlas.readUInt32LE(source), 'Neutral cell differs from idle');
+          }
+          if (mirrorRow !== undefined && col < count) {
+            const delta = (mirrorRow - row) * cell.height * raw.width + cell.width - 1 - 2 * x;
+            assert.equal(atlas.readUInt32LE(p), atlas.readUInt32LE(p + delta * raw.channels),
+              state + ': running poses differ');
           }
         }
       }
+      if (isNeutral) continue;
       const label = state + ' frame ' + col;
       if (col >= count) {
         assert.equal(margin, Infinity, label + ' must be transparent');
@@ -37,7 +42,7 @@ function inspect(atlas) {
   return { animation_cells: occupied, minimum_edge_clearance_px: margins };
 }
 
-async function decode(bytes, format) {
+async function decode(raw, bytes, format) {
   const image = sharp(bytes);
   const info = await image.metadata();
   assert.equal(info.format, format);
@@ -47,28 +52,30 @@ async function decode(bytes, format) {
   return image.raw().toBuffer();
 }
 
-async function validate({ png, codex, website }) {
-  const atlas = await decode(png, 'png');
-  const metrics = inspect(atlas);
-  assert(atlas.equals(await decode(codex, 'webp')), 'Local WebP differs from PNG');
-  const web = await decode(website, 'webp');
+async function validate(plan, { png, codex, website }) {
+  const { cell, raw, neutral } = plan;
+  const atlas = await decode(raw, png, 'png');
+  const metrics = inspect(plan, atlas);
+  assert(atlas.equals(await decode(raw, codex, 'webp')), 'Local WebP differs from PNG');
+  const web = await decode(raw, website, 'webp');
   for (let y = 0; y < cell.height; y++) {
     const from = y * raw.width * raw.channels;
     const offset = ((neutral.row * cell.height + y) * raw.width + neutral.column * cell.width) * raw.channels;
     const length = cell.width * raw.channels;
     assert(web.subarray(offset, offset + length).equals(atlas.subarray(from, from + length)),
-      'Website neutral cell differs from idle');
-    web.fill(0, offset, offset + length);
+      'Distribution neutral cell differs from idle');
+    if (!neutral.include_in_local) web.fill(0, offset, offset + length);
   }
-  assert(web.equals(atlas), 'Website pixels differ outside the neutral cell');
+  assert(web.equals(atlas), 'Distribution pixels differ outside the neutral cell');
 
   const sha256 = data => createHash('sha256').update(data).digest('hex');
+  const slot = [neutral.row, neutral.column];
   return {
-    dimensions: animation.atlas,
+    dimensions: [raw.width, raw.height],
     ...metrics,
-    look_directions: animation.look_directions_clockwise_degrees.length,
-    walking_rows_mirrored: true,
-    website_added_neutral_cell: [neutral.row, neutral.column],
+    look_directions: plan.angles.length,
+    walking_rows_mirrored: plan.rows.some(row => row.mirror_of),
+    ...(neutral.include_in_local ? { neutral_cell: slot } : { website_added_neutral_cell: slot }),
     api_png_sha256: sha256(png),
     codex_webp_sha256: sha256(codex),
     website_webp_sha256: sha256(website),

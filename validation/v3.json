@@ -1,0 +1,35 @@
+{
+  "dimensions": [
+    1536,
+    3536
+  ],
+  "animation_cells": 76,
+  "minimum_edge_clearance_px": {
+    "idle": 20,
+    "running-right": 8,
+    "running-left": 8,
+    "waving": 13,
+    "jumping": 9,
+    "failed": 9,
+    "waiting": 11,
+    "running": 9,
+    "review": 8,
+    "look9": 8,
+    "look10": 8,
+    "running-up": 9,
+    "running-down": 19,
+    "running-up-right": 10,
+    "running-up-left": 10,
+    "running-down-right": 10,
+    "running-down-left": 10
+  },
+  "look_directions": 16,
+  "walking_rows_mirrored": true,
+  "neutral_cell": [
+    0,
+    6
+  ],
+  "api_png_sha256": "db229d083133174d1ff76b2f2fb9ee9daebefa9ef333319a02cb56805aae6a86",
+  "codex_webp_sha256": "b389d9552c3d0de4a6bce64a5056ef455deb8420110940658e434366d6d0b785",
+  "website_webp_sha256": "b389d9552c3d0de4a6bce64a5056ef455deb8420110940658e434366d6d0b785"
+}
