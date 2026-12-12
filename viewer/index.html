@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clawd · 动作预览</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>
+        <svg viewBox="0 0 15 9" aria-hidden="true" class="logo">
+          <path fill="#de886d" d="M2 0h11v3h2v2h-2v2h-1v2h-1V7h-1v2H9V7H6v2H5V7H4v2H3V7H2V5H0V3h2Z"/>
+          <path fill="#251f1d" d="M4 2h1v2H4zm6 0h1v2h-1z"/>
+        </svg>
+        Clawd <span>动作预览</span>
+      </h1>
+      <div class="switch" id="versions" role="group" aria-label="版本">
+        <button data-version="both" aria-pressed="true">并排对比</button>
+        <button data-version="v2">V2</button><button data-version="v3">V3</button>
+      </div>
+      <button id="theme" class="icon" aria-label="切换深浅色" title="切换深浅色">
+        <svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>
+      </button>
+    </header>
+    <div id="error" role="alert" hidden></div>
+    <nav id="actions" aria-label="选择动作"></nav>
+    <section class="deck">
+      <div id="stage" aria-label="动画对比"></div>
+      <div id="directions" role="group" aria-label="方向" hidden></div>
+      <div class="controls">
+        <button id="play" class="primary"></button>
+        <button id="restart" class="icon" aria-label="重播" title="重播">
+          <svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+        </button>
+        <div id="speed" class="switch" role="group" aria-label="播放速度">
+          <button data-speed="0.5">0.5×</button><button data-speed="1" aria-pressed="true">1×</button><button data-speed="2">2×</button>
+        </div>
+        <label><input id="loop" type="checkbox" checked> 循环播放</label>
+        <label><input id="size" type="checkbox"> 80 px</label>
+      </div>
+    </section>
+    <section class="timing">
+      <div class="title"><h2>动画时间轴</h2><small>点击任意帧暂停对比</small></div>
+      <div id="tracks"></div>
+    </section>
+    <footer><strong id="state"></strong><span id="hint"></span></footer>
+  </main>
+  <template id="panel">
+    <div class="panel">
+      <div class="label"><b></b><span></span></div>
+      <div class="sprite" role="img"></div>
+      <div class="readout"></div>
+    </div>
+  </template>
+  <template id="track">
+    <div class="track"><b></b><div class="frames"></div><output></output></div>
+  </template>
+  <script id="data" type="application/json">__DATA__</script>
+  <script>/* TIMELINE */</script>
+  <script>/* PLAYER */</script>
+</body>
+</html>

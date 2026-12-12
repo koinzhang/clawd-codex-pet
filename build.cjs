@@ -50,6 +50,7 @@ async function main() {
   const args = process.argv.slice(2);
   const sync = args[0] === '--sync';
   for (const version of selectVersions(sync ? args.slice(1) : args)) await writeVersion(version, sync);
+  if (sync) await require('./scripts/viewer.cjs').writeViewer(true);
 }
 
 if (require.main === module) {

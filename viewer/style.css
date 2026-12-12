@@ -1,0 +1,97 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: light;
+  --page: #f6f4ee; --paper: #fffefa; --ink: #312c29; --muted: #706962;
+  --edge: #e2ded5; --grid: #e1dcd3; --stage: #faf8f3; --soft: #f1eee7;
+  --accent: #a84425; --v2: #267466; --v3: #b5512f;
+}
+:root.dark {
+  color-scheme: dark;
+  --page: #1c1d20; --paper: #27292d; --ink: #f9f5f0; --muted: #c1bdb7;
+  --edge: #404348; --grid: #393b40; --stage: #222428; --soft: #35383e;
+  --accent: #ffc0a5; --v2: #82d8bc; --v3: #f6a084;
+}
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, sans-serif }
+main { max-width: 1020px; margin: 0 auto; padding: clamp(16px, 4vh, 48px) 24px }
+header, h1, .controls, .switch, .label, .title, label, footer, button { display: flex; align-items: center }
+header, .controls { gap: 12px }
+h1 { margin: 0 auto 0 0; font-size: 26px; letter-spacing: -.7px; gap: 12px }
+h1 span { font-size: 18px; font-weight: 500; color: var(--muted); letter-spacing: 0 }
+.logo { width: 45px; height: 27px }
+svg:not(.logo) { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+button, label { font: inherit; color: inherit; cursor: pointer; white-space: nowrap; gap: 7px; justify-content: center }
+button { background: none; border: 0; border-radius: 9px; padding: 8px 14px; font-size: 14px }
+button:hover { background: var(--soft) }
+button:focus-visible, input:focus-visible { outline: 3px solid #509dbe; outline-offset: 2px }
+.icon, .switch { padding: 3px; border: 1px solid var(--edge); border-radius: 12px; background: var(--paper) }
+.icon { width: 40px; height: 40px }
+.switch button { color: var(--muted); padding: 6px 14px; font-weight: 550 }
+.switch button[aria-pressed=true] { background: var(--soft); color: var(--ink) }
+#actions { margin: 26px 0 14px; display: grid; grid-template-columns: repeat(9,1fr); gap: 5px }
+#actions button { padding: 11px 4px; font-weight: 550 }
+#actions button[aria-pressed=true], .primary { color: white; background: #a84425 }
+.deck, .timing { border: 1px solid var(--edge); border-radius: 18px; overflow: hidden; background: var(--paper) }
+#stage {
+  display: flex; background: radial-gradient(var(--grid) 1px, transparent 1px) center / 16px 16px var(--stage);
+  user-select: none;
+}
+#stage.interactive { touch-action: none; cursor: crosshair }
+.panel { position: relative; display: grid; place-items: center; flex: 1; min-width: 0; height: 308px }
+.panel + .panel { border-left: 1px solid var(--edge) }
+.label { position: absolute; left: 20px; top: 17px; gap: 10px; font-size: 13px; color: var(--muted) }
+.label b, footer strong { padding: 3px 9px; background: color-mix(in srgb, var(--tone) 11%, var(--paper)); color: var(--tone); border-radius: 6px }
+[data-v=v2] { --tone: var(--v2) }
+[data-v=v3] { --tone: var(--v3) }
+.sprite { width: min(192px, 95%); aspect-ratio: 192/208; image-rendering: pixelated; background-repeat: no-repeat }
+.compact .sprite { width: 80px }
+.readout, output, footer strong { font: 13px/1.5 ui-monospace, monospace }
+.readout { position: absolute; bottom: 16px; color: var(--muted) }
+.controls { padding: 16px 20px; border-top: 1px solid var(--edge); flex-wrap: wrap }
+.primary { width: 94px; height: 40px; font-weight: 600 }
+.primary:hover { background: #8d361d }
+#speed { margin-right: auto }
+label { font-size: 14px; padding: 5px }
+input { margin: 0; accent-color: #a84425; width: 16px; height: 16px }
+#directions:not([hidden]) { display: grid; grid-template-columns: repeat(8,1fr); padding: 10px 16px; gap: 4px; border-top: 1px solid var(--edge) }
+#directions button { padding: 5px 0; background: var(--soft) }
+#directions [aria-pressed=true] { color: white; background: #a84425 }
+.timing { margin: 16px 0; padding: 18px 22px 22px }
+.title { justify-content: space-between; margin-bottom: 16px }
+h2 { font-size: 16px; margin: 0 }
+small, output, footer { color: var(--muted); font-size: 13px }
+.track { display: grid; grid-template-columns: 32px 1fr 68px; align-items: center; gap: 10px; color: var(--tone) }
+.track + .track { margin-top: 10px }
+.frames { display: flex; gap: 3px; min-width: 0 }
+.frames button { background: color-mix(in srgb, var(--tone) 11%, var(--paper)); border-radius: 5px; min-width: 0; padding: 5px 0; font: 12px/1.6 ui-monospace, monospace }
+.frames button:hover { box-shadow: inset 0 0 0 1px var(--tone) }
+.frames [aria-current=true] { background: var(--tone); color: var(--paper); font-weight: bold }
+output { text-align: right }
+footer { gap: 12px; align-items: baseline }
+footer strong { --tone: var(--accent) }
+#error { color: var(--accent); white-space: pre-wrap; overflow-wrap: anywhere }
+[hidden] { display: none !important }
+@media (max-width: 740px) {
+  main { padding: 18px 12px }
+  h1 { font-size: 21px; gap: 7px }
+  .logo { width: 32px }
+  h1 span { display: none }
+  .switch button { padding: 6px 9px; font-size: 13px }
+  #actions { grid-template-columns: repeat(5,1fr); margin: 16px 0 10px; gap: 2px }
+  #actions button { font-size: 13px; gap: 4px; padding: 9px 0 }
+  .panel { height: 268px }
+  .label { left: 10px; top: 10px; gap: 6px; font-size: 12px }
+  .readout { bottom: 8px; font-size: 11px }
+  .controls, .timing { padding: 12px }
+  .controls, header { gap: 6px }
+  .track { grid-template-columns: 20px 1fr 51px; gap: 6px; font-size: 13px }
+  .frames { gap: 2px }
+  .frames button, output { font-size: 11px }
+  #directions:not([hidden]) { grid-template-columns: repeat(4,1fr); padding: 8px }
+  footer { flex-wrap: wrap; gap: 6px }
+}
+@media(max-width: 400px) {
+  .switch button { padding: 6px 7px }
+  .primary { width: 75px }
+  #actions button { flex-direction: column }
+  .frames:has(:nth-child(16)) { display: grid; grid-template-columns: repeat(8,1fr) }
+}

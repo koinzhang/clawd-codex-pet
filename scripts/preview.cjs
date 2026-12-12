@@ -138,7 +138,10 @@ async function compare(v2, v3) {
 async function main() {
   const loops = {};
   for (const version of versions) loops[version] = await preview(version);
-  if (loops.v2 && loops.v3) await compare(loops.v2, loops.v3);
+  if (loops.v2 && loops.v3) {
+    await compare(loops.v2, loops.v3);
+    await require('./viewer.cjs').writeViewer(false);
+  }
 }
 
 main().catch(error => {

@@ -2,6 +2,8 @@
 
 A pixel-art companion for your coding adventures.
 
+**[Clawd V2 / V3 交互式预览器](previews/index.html)** · 下载 HTML 或在本地双击打开。两版图集都已内嵌，可离线使用。
+
 | 版本 | 显示名 | 移动方向 | 每个动作 | 图集 | 预览 |
 | --- | --- | ---: | ---: | --- | --- |
 | V2 稳定版 | Clawd V2 | 左右 | 4～8 帧 | 1536 × 2288 | [动作](previews/v2/all-states.gif) · [完整图集](previews/v2/spritesheet.png) |
@@ -14,6 +16,16 @@ Clawd 戴着耳机陪你写代码。鼠标悬停时，它会跳起来送你一�
 | V2 与 V3 同步播放 | V3 八方向移动 |
 | :---: | :---: |
 | ![打字、送信、跳跃、等待和失败的双版本对比](previews/v2-v3.gif) | ![八种跑动姿势按移动方向排列](previews/v3/directions.gif) |
+
+## 实时预览
+
+预览器默认并排播放 V2 和 V3，也可以单独查看一个版本。两侧共用播放时钟，各自按配置中的帧时长播放。点击时间轴上的任意帧，两侧会暂停在同一时刻。
+
+- 选择「跑动」，移动指针或点选方向。V3 支持八方向，V2 只左右跑动，面板会标出实际朝向。
+- 选择「视线」，移动指针或点选角度，检查 16 个方向的气泡。点击「播放」可自动轮播。
+- 切换深浅背景、80 px 宽度或播放倍速，检查细节和节奏。
+
+修改动画时，在仓库根目录运行 `npm ci` 和 `npm run dev`，打开终端打印的地址。默认使用 [本地端口 4173](http://127.0.0.1:4173/)，占用时自动选择空闲端口。保存 SVG、版本配置或 `viewer/` 下的源码后，页面自动刷新，保留当前动作和播放位置。预览在内存中构建，不会改写分发文件。按 Ctrl+C 停止服务。
 
 ## 构建和安装
 
@@ -29,8 +41,9 @@ npm test
 | --- | --- |
 | `npm run build` | 自动发现 `config/vN.json`，逐个构建并校验所有版本 |
 | `npm run build:v2`、`npm run build:v3` | 只构建选定版本，也可以运行 `npm run build -- v3` |
-| `npm run preview` | 重新构建，生成 `build/vN/previews/` 的动图和 `build/v2-v3.gif` |
-| `npm run sync` | 更新各版本的分发 WebP、预览 PNG 和校验报告。用 `npm run sync -- v3` 限定版本 |
+| `npm run dev` | 启动本地实时预览器，默认端口为 4173，可通过环境变量 `PORT` 修改 |
+| `npm run preview` | 重新构建，生成交互预览 `build/index.html`、`build/vN/previews/` 的动图和 `build/v2-v3.gif` |
+| `npm run sync` | 更新分发 WebP、预览 PNG、校验报告和离线预览器 `previews/index.html`。用 `npm run sync -- v3` 只更新 V3 和共用预览器 |
 | `npm test` | 从 SVG 重建，校验已跟踪的产物、清单、行序、视线、边界和镜像 |
 
 ### 并行安装
