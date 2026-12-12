@@ -4,7 +4,7 @@ A pixel-art companion for your coding adventures.
 
 | 版本 | 显示名 | 移动方向 | 每个动作 | 图集 | 预览 |
 | --- | --- | ---: | ---: | --- | --- |
-| V2 稳定版 | Clawd | 左右 | 4～8 帧 | 1536 × 2288 | [动作](previews/v2/all-states.gif) · [完整图集](previews/v2/spritesheet.png) |
+| V2 稳定版 | Clawd V2 | 左右 | 4～8 帧 | 1536 × 2288 | [动作](previews/v2/all-states.gif) · [完整图集](previews/v2/spritesheet.png) |
 | V3 实验版 | Clawd V3 | 八方向 | 4 帧 | 1536 × 3536 | [动作](previews/v3/all-states.gif) · [完整图集](previews/v3/spritesheet.png) |
 
 两个版本每格都是 192 × 208 像素，都支持 [16 个视线方向](previews/v3/look-loop.gif)。Clawd 看向光标时，头顶的三点对话气泡会随视线轻移，气泡尾巴始终指向 Clawd。V3 新增的六行分别用于向上、向下、右上、左上、右下和左下跑动。
@@ -51,7 +51,7 @@ for version in v2 v3; do
 done
 ```
 
-在 Codex 宠物设置中选择 Clawd（`clawd--koinzhang`）或 Clawd V3（`clawd-v3--koinzhang`）。本地文件不会自动更新已迁移到账号的宠物。
+在 Codex 宠物设置中选择 Clawd V2（`clawd--koinzhang`）或 Clawd V3（`clawd-v3--koinzhang`）。本地文件不会自动更新已迁移到账号的宠物。
 
 ### 产物和路径迁移
 
