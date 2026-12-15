@@ -1,7 +1,8 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { sharp } = require('./atlas.cjs');
-const { root, load, versions } = require('./layout.cjs');
+const { load, selectTargets } = require('./catalog.cjs');
+const { writeTarget } = require('../build.cjs');
 
 const background = { r: 247, g: 245, b: 242 };
 const matte = [background.r, background.g, background.b];
@@ -32,9 +33,9 @@ async function gif(file, frames, width, height) {
     .gif({ delay, loop: 0, keepDuplicateFrames: true, dither: 0 }).toFile(file);
 }
 
-async function preview(version) {
-  const { rows, cell } = load(version);
-  const base = path.join(root, 'build', version);
+async function preview(target) {
+  const { rows, cell, version, profile, buildDir: base } = load(target);
+  const name = profile.name.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const output = path.join(base, 'previews');
   await fs.mkdir(output, { recursive: true });
   const atlas = sharp(path.join(base, 'spritesheet.png'));
@@ -55,7 +56,7 @@ async function preview(version) {
       const delay = durations_ms[index];
       const title = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="384" height="320">
         <g font-family="sans-serif" fill="#534D49">
-          <text x="24" y="44" font-size="24">Clawd ${version.toUpperCase()}</text>
+          <text x="24" y="44" font-size="24">${name} ${version.toUpperCase()}</text>
           <text x="24" y="295" font-size="18">${labels[state] ?? state}</text>
           <text x="342" y="295" text-anchor="end" font-size="13">${index + 1}</text>
         </g></svg>`);
@@ -81,17 +82,17 @@ async function preview(version) {
   await gif(path.join(output, 'all-states.gif'), overview, 384, 320);
   await gif(path.join(output, 'idle-jump-idle.gif'), [...loops.idle, ...loops.jumping, ...loops.idle], width, height);
   await gif(path.join(output, 'look-loop.gif'), looks, width, height);
-  if (loops['running-up']) await compass(output, loops);
-  console.log('Wrote build/' + version + '/previews/');
+  if (loops['running-up']) await compass(output, loops, name);
+  console.log('Wrote build/' + target.key + '/previews/');
   return loops;
 }
 
-async function compass(output, loops) {
+async function compass(output, loops, name) {
   const headings = ['up-left', 'up', 'up-right', 'left', null, 'right', 'down-left', 'down', 'down-right'];
   const title = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="576" height="576">
     <path stroke="#DEDAD4" d="M192 12V564M384 12V564M12 192H564M12 384H564"/>
     <g text-anchor="middle" font-family="sans-serif">
-      <text x="288" y="283" font-size="24" font-weight="bold" fill="#443A36">Clawd</text>
+      <text x="288" y="283" font-size="24" font-weight="bold" fill="#443A36">${name}</text>
       <text x="288" y="308" font-size="16" fill="#A54E34">8 directions</text>
     </g></svg>`);
   const frames = [];
@@ -107,7 +108,7 @@ async function compass(output, loops) {
   await gif(path.join(output, 'directions.gif'), frames, 576, 576);
 }
 
-async function compare(v2, v3) {
+async function compare(output, v2, v3) {
   const frames = [];
   for (const state of ['running', 'review', 'jumping', 'waiting', 'failed']) {
     const title = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="440" height="266">
@@ -119,29 +120,34 @@ async function compare(v2, v3) {
     // Advance either strip at its own next boundary, keeping the two timelines in sync.
     const a = v2[state], b = v3[state], loop = [];
     let i = 0, j = 0, left = a[0].delay, right = b[0].delay;
-    while (i < a.length && j < b.length) {
+    while (i < a.length || j < b.length) {
       const delay = Math.min(left, right);
       const pixels = await canvas(440, 266, [{ input: title },
-        { input: a[i].input, left: 14, top: 40 }, { input: b[j].input, left: 234, top: 40 }]);
+        { input: a[i % a.length].input, left: 14, top: 40 }, { input: b[j % b.length].input, left: 234, top: 40 }]);
       loop.push({ pixels, delay });
       left -= delay;
       right -= delay;
-      if (!left) left = a[++i]?.delay;
-      if (!right) right = b[++j]?.delay;
+      if (!left) left = a[++i % a.length].delay;
+      if (!right) right = b[++j % b.length].delay;
     }
-    if (i !== a.length || j !== b.length) throw new Error(state + ': loop durations differ');
     frames.push(...loop, ...loop);
   }
-  await gif(path.join(root, 'build', 'v2-v3.gif'), frames, 440, 266);
+  await gif(path.join(output, 'v2-v3.gif'), frames, 440, 266);
 }
 
 async function main() {
-  const loops = {};
-  for (const version of versions) loops[version] = await preview(version);
-  if (loops.v2 && loops.v3) {
-    await compare(loops.v2, loops.v3);
-    await require('./viewer.cjs').writeViewer(false);
+  const targets = selectTargets(process.argv.slice(2));
+  let previous;
+  for (const target of targets) {
+    await writeTarget(target);
+    const loops = await preview(target);
+    // Discovery groups versions by pet in numeric order.
+    if (target.version === 'v3' && previous?.slug === target.slug) {
+      await compare(path.dirname(target.buildDir), previous.loops, loops);
+    }
+    previous = target.version === 'v2' ? { slug: target.slug, loops } : null;
   }
+  await require('./viewer.cjs').writeViewer(false, targets);
 }
 
 main().catch(error => {

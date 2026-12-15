@@ -2,16 +2,17 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
-const { root } = require('../scripts/layout.cjs');
+const { root } = require('../scripts/catalog.cjs');
 const { renderViewer } = require('../scripts/viewer.cjs');
 const { motion, frameAt, direction } = require('../viewer/timeline.js');
 
 const html = fs.readFileSync(path.join(root, 'previews/index.html'), 'utf8');
-const { v2, v3 } = JSON.parse(html.match(/<script id="data" type="application\/json">([^<]+)<\/script>/)[1]);
+const catalog = JSON.parse(html.match(/<script id="data" type="application\/json">([^<]+)<\/script>/)[1]);
+const { v2, v3 } = catalog.clawd.versions;
 
-test('offline viewer matches the template, version configs and both packaged sheets', async () => {
-  const expected = await renderViewer(({ version }) =>
-    fs.promises.readFile(path.join(root, 'package', version, 'spritesheet.webp')));
+test('offline viewer matches the template, version configs and all packaged sheets', async () => {
+  const expected = await renderViewer(({ packageDir }) =>
+    fs.promises.readFile(path.join(packageDir, 'spritesheet.webp')));
   assert(html === expected, 'Run npm run sync to update previews/index.html');
   for (const pet of [v2, v3]) assert.match(pet.image, /^data:image\/webp;base64,UklGR/);
 });

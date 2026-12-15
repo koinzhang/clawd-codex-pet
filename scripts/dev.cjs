@@ -1,7 +1,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { root } = require('./layout.cjs');
+const { root } = require('./catalog.cjs');
 const { renderViewer } = require('./viewer.cjs');
 const { build } = require('../build.cjs');
 
@@ -23,7 +23,7 @@ async function refresh() {
     html = await renderViewer(async plan => (await build(plan)).website);
     revision++;
     error = null;
-    console.log('Updated V2 and V3');
+    console.log('Updated pet previews');
   } catch (err) {
     error = err.message;
     console.error(error);
@@ -61,7 +61,7 @@ const server = http.createServer((req, res) => {
   }
 });
 
-for (const dir of ['svg', 'config', 'viewer', 'package']) {
+for (const dir of ['pets', 'viewer']) {
   fs.watch(path.join(root, dir), { recursive: true }, (_event, file) => {
     if (!file || /\.(svg|json|css|html|js)$/.test(file)) schedule();
   });
@@ -74,7 +74,7 @@ refresh().then(() => {
     server.listen(0, '127.0.0.1');
   });
   server.once('listening', () => {
-    console.log('Clawd  http://127.0.0.1:' + server.address().port + '/');
+    console.log('Pets  http://127.0.0.1:' + server.address().port + '/');
   });
   server.listen(Number(process.env.PORT ?? 4173), '127.0.0.1');
 });

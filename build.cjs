@@ -1,16 +1,11 @@
-const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const { root, load, selectVersions } = require('./scripts/layout.cjs');
+const { load, selectTargets } = require('./scripts/catalog.cjs');
 const { renderAtlas, sharp, withNeutral } = require('./scripts/atlas.cjs');
 const { validate } = require('./scripts/validate.cjs');
 
 async function build(plan) {
-  const { raw, version, neutral } = plan;
-  const manifest = await fs.readFile(path.join(root, 'package', version, 'pet.json'));
-  const pet = JSON.parse(manifest);
-  assert.equal('v' + pet.spriteVersionNumber, version, 'Manifest version mismatch');
-  assert.equal(pet.spritesheetPath, 'spritesheet.webp');
+  const { raw, neutral, manifest } = plan;
   const base = await renderAtlas(plan);
   const distribution = withNeutral(plan, base);
   const local = neutral.include_in_local ? distribution : base;
@@ -21,9 +16,9 @@ async function build(plan) {
   return { png, codex, website, report, manifest };
 }
 
-async function writeVersion(version, sync) {
-  const { png, codex, website, report, manifest } = await build(load(version));
-  const out = path.join(root, 'build', version);
+async function writeTarget(target, sync = false) {
+  const { key, buildDir: out, previewDir, reportFile, packageDir } = target;
+  const { png, codex, website, report, manifest } = await build(load(target));
   await fs.mkdir(path.join(out, 'codex'), { recursive: true });
   const validation = JSON.stringify(report, null, 2) + '\n';
   const files = {
@@ -37,19 +32,20 @@ async function writeVersion(version, sync) {
   for (const [file, data] of Object.entries(files)) {
     await fs.writeFile(path.join(out, file), data);
   }
-  console.log(version + ': validated ' + report.animation_cells + ' frames. Local package: build/' + version + '/codex/');
+  console.log(key + ': validated ' + report.animation_cells + ' frames. Local package: build/' + key + '/codex/');
   if (sync) {
-    await fs.mkdir(path.join(root, 'previews', version), { recursive: true });
-    await fs.writeFile(path.join(root, 'previews', version, 'spritesheet.png'), png);
-    await fs.writeFile(path.join(root, 'package', version, 'spritesheet.webp'), website);
-    await fs.writeFile(path.join(root, 'validation', version + '.json'), validation);
+    await fs.mkdir(previewDir, { recursive: true });
+    await fs.mkdir(path.dirname(reportFile), { recursive: true });
+    await fs.writeFile(path.join(previewDir, 'spritesheet.png'), png);
+    await fs.writeFile(path.join(packageDir, 'spritesheet.webp'), website);
+    await fs.writeFile(reportFile, validation);
   }
 }
 
 async function main() {
   const args = process.argv.slice(2);
   const sync = args[0] === '--sync';
-  for (const version of selectVersions(sync ? args.slice(1) : args)) await writeVersion(version, sync);
+  for (const target of selectTargets(sync ? args.slice(1) : args)) await writeTarget(target, sync);
   if (sync) await require('./scripts/viewer.cjs').writeViewer(true);
 }
 
@@ -60,4 +56,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { build };
+module.exports = { build, writeTarget };

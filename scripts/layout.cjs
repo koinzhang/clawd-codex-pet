@@ -1,18 +1,4 @@
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-
-const root = path.resolve(__dirname, '..');
-const versions = fs.readdirSync(path.join(root, 'config'))
-  .filter(file => /^v[1-9]\d*\.json$/.test(file))
-  .map(file => path.basename(file, '.json'))
-  .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
-
-function selectVersions(args) {
-  if (!args.length && versions.length) return versions;
-  if (args.length === 1 && versions.includes(args[0])) return args;
-  throw new Error('Expected one of: ' + versions.join(', '));
-}
 
 // Config order is the physical row order, including gaze rows between motion strips.
 function layout(version, config) {
@@ -41,7 +27,7 @@ function layout(version, config) {
     } else {
       assert(!offsets && durations_ms.every(t => Number.isInteger(t) && t > 0), state + ': invalid duration');
     }
-    rows.push({ state, row, count, durations_ms, mirror_of, mirrorRow: source?.row });
+    rows.push({ state, row, count, durations_ms, angles: entry.angles, mirror_of, mirrorRow: source?.row });
     for (let column = 0; column < count; column++) {
       const offset = offsets?.[column];
       if (entry.angles) {
@@ -58,9 +44,4 @@ function layout(version, config) {
   return { version, cell, raw, columns, rows, frames, neutral, angles };
 }
 
-function load(version) {
-  assert(versions.includes(version), 'Unknown version: ' + version);
-  return layout(version, require('../config/' + version + '.json'));
-}
-
-module.exports = { root, versions, selectVersions, layout, load };
+module.exports = { layout };

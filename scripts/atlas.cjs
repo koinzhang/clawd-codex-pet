@@ -1,12 +1,11 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const sharp = require(process.env.SHARP_MODULE || 'sharp');
-const { root } = require('./layout.cjs');
 
-async function render({ version, cell }, frame) {
+async function render({ svgDir, cell }, frame) {
   const { width, height, channels } = cell;
   const filename = String(frame.name).padStart(2, '0') + '.svg';
-  const source = path.join(root, 'svg', version, frame.source, filename);
+  const source = path.join(svgDir, frame.source, filename);
   let image = sharp(source);
   if (frame.mirror) image = image.flop();
 

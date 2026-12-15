@@ -3,8 +3,8 @@ const revision = Number(document.currentScript.dataset.revision);
 const saved = history.state;
 if (saved && revision) {
   history.replaceState(null, '');
-  ({ version, heading, lastSide, speed } = saved);
-  mark('versions', version);
+  ({ heading, lastSide, speed } = saved);
+  if (Object.hasOwn(catalog, saved.pet)) selectPet(saved.pet, saved.version);
   mark('speed', speed);
   $('loop').checked = saved.loop;
   $('size').checked = saved.compact;
@@ -23,7 +23,7 @@ stream.onmessage = event => {
   if (message.revision === revision) return;
   if (revision) {
     history.replaceState({
-      version, action, heading, lastSide, elapsed, paused, speed,
+      pet: $('pet').value, version, action, heading, lastSide, elapsed, paused, speed,
       loop: $('loop').checked, compact: $('size').checked,
       dark: document.documentElement.classList.contains('dark'),
     }, '');

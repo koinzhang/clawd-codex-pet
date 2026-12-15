@@ -3,28 +3,23 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { test } = require('node:test');
 const { build } = require('../build.cjs');
-const { layout, load, root, selectVersions, versions } = require('../scripts/layout.cjs');
+const { layout } = require('../scripts/layout.cjs');
+const { discover, load, selectTargets } = require('../scripts/catalog.cjs');
 const { sharp } = require('../scripts/atlas.cjs');
 const { inspect, validate } = require('../scripts/validate.cjs');
 
 const standard = ['idle', 'running-right', 'running-left', 'waving', 'jumping', 'failed',
   'waiting', 'running', 'review', 'look9', 'look10'];
 const directions = ['up', 'down', 'up-right', 'up-left', 'down-right', 'down-left'];
-const tracked = version => path.join(root, 'previews', version, 'spritesheet.png');
+const targets = discover();
+const clawd = version => load(selectTargets(['clawd', version], targets)[0]);
+const tracked = target => path.join(target.previewDir, 'spritesheet.png');
 
-test('discover version configs and reject invalid selectors', () => {
-  assert.deepEqual(selectVersions([]), versions);
-  assert.deepEqual(selectVersions(['v2']), ['v2']);
-  assert.deepEqual(selectVersions(['v3']), ['v3']);
-  assert.throws(() => selectVersions(['../v2']), /Expected one/);
-  assert.throws(() => selectVersions(['v2', 'v3']), /Expected one/);
-});
-
-test('both packages have distinct IDs and point to this fork', () => {
+test('all packages have distinct IDs and point to this fork', () => {
   const repository = require('../package.json').repository.url.replace(/\.git$/, '');
   const ids = new Set();
-  for (const version of versions) {
-    const pet = require('../package/' + version + '/pet.json');
+  for (const { version, manifest } of targets) {
+    const pet = JSON.parse(manifest);
     assert.equal(pet.repository, repository);
     assert(!pet.description.includes(repository));
     assert.equal('v' + pet.spriteVersionNumber, version);
@@ -36,7 +31,7 @@ test('both packages have distinct IDs and point to this fork', () => {
 });
 
 test('V2 preserves the original 11-row layout and separate neutral slot', () => {
-  const plan = load('v2');
+  const plan = clawd('v2');
   assert.deepEqual(plan.rows.map(r => r.state), standard);
   assert.deepEqual(plan.rows.map(r => r.count), [6, 8, 8, 4, 5, 8, 6, 6, 6, 8, 8]);
   assert.deepEqual(plan.neutral, { row: 0, column: 6, include_in_local: false });
@@ -45,7 +40,7 @@ test('V2 preserves the original 11-row layout and separate neutral slot', () => 
 });
 
 test('V3 keeps directions in Codex order, with four 120 ms steps per heading', () => {
-  const plan = load('v3');
+  const plan = clawd('v3');
   assert.deepEqual(plan.rows.map(r => r.state), [...standard, ...directions.map(d => 'running-' + d)]);
   assert.deepEqual(plan.neutral, { row: 0, column: 6, include_in_local: true });
   assert.deepEqual(plan.rows.filter(r => r.mirror_of).map(r => r.mirrorRow), [1, 13, 15]);
@@ -58,7 +53,7 @@ test('V3 keeps directions in Codex order, with four 120 ms steps per heading', (
 
 test('reject malformed timing, duplicate states, bad mirrors and invalid gaze offsets', () => {
   const modified = change => {
-    const config = structuredClone(require('../config/v3.json'));
+    const config = structuredClone(require('../pets/clawd/config/v3.json'));
     change(config);
     return () => layout('v3', config);
   };
@@ -70,15 +65,15 @@ test('reject malformed timing, duplicate states, bad mirrors and invalid gaze of
   assert.throws(modified(c => { c.neutral.column = 1; }), /neutral slot/);
 });
 
-for (const version of versions) {
-  const plan = load(version);
+for (const target of targets) {
+  const plan = load(target);
   const { cell, raw } = plan;
-  test(version + ' builds from its own SVGs and matches the checked-in packages', async () => {
+  test(plan.key + ' builds from its own SVGs and matches the checked-in packages', async () => {
     const { png, website, codex, report } = await build(plan);
-    assert.deepEqual(report, require('../validation/' + version + '.json'));
+    assert.deepEqual(report, require(plan.reportFile));
     assert.equal(report.animation_cells, plan.frames.length);
-    assert(png.equals(await fs.readFile(tracked(version))), 'Stale PNG, run npm run sync');
-    assert(website.equals(await fs.readFile(path.join(root, 'package', version, 'spritesheet.webp'))),
+    assert(png.equals(await fs.readFile(tracked(plan))), 'Stale PNG, run npm run sync');
+    assert(website.equals(await fs.readFile(path.join(plan.packageDir, 'spritesheet.webp'))),
       'Stale WebP, run npm run sync');
     assert.equal(website.equals(codex), plan.neutral.include_in_local);
     if (!plan.neutral.include_in_local) {
@@ -87,8 +82,8 @@ for (const version of versions) {
     }
   });
 
-  test(version + ' rejects empty, stray, clipped, wrong neutral and unmirrored pixels', async () => {
-    const pixels = await sharp(tracked(version)).raw().toBuffer();
+  test(plan.key + ' rejects empty, stray, clipped, wrong neutral and unmirrored pixels', async () => {
+    const pixels = await sharp(tracked(plan)).raw().toBuffer();
     assert.throws(() => inspect(plan, Buffer.alloc(pixels.length)), /idle frame 0 is empty/);
     const corrupt = (col, row, offset, message) => {
       const at = ((row * cell.height + offset) * raw.width + col * cell.width + offset) * raw.channels;
@@ -97,19 +92,20 @@ for (const version of versions) {
       assert.throws(() => inspect(plan, data), message);
     };
     corrupt(0, 0, 0, /touches the cell edge/);
-    corrupt(7, 0, 1, /must be transparent/);
-    corrupt(6, 0, 1, plan.neutral.include_in_local ? /Neutral cell/ : /must be transparent/);
+    const empty = plan.rows.find(r => r.count < plan.columns && r.row !== plan.neutral.row);
+    if (empty) corrupt(empty.count, empty.row, 1, /must be transparent/);
+    corrupt(plan.neutral.column, plan.neutral.row, 1, plan.neutral.include_in_local ? /Neutral cell/ : /must be transparent/);
     for (const r of plan.rows.filter(r => r.mirror_of)) corrupt(0, r.row, 10, /running poses differ/);
   });
 }
 
 test('all 16 gaze positions match pixel for pixel across V2 and V3', async () => {
   const gaze = async version => {
-    const plan = load(version);
+    const plan = clawd(version);
     assert.deepEqual(plan.cell, { width: 192, height: 208, channels: 4 });
     assert.equal(plan.columns, 8);
     assert.equal(plan.angles.length, 16);
-    return sharp(tracked(version)).extract({ left: 0, top: 9 * 208, width: 1536, height: 416 }).raw().toBuffer();
+    return sharp(tracked(plan)).extract({ left: 0, top: 9 * 208, width: 1536, height: 416 }).raw().toBuffer();
   };
   assert((await gaze('v2')).equals(await gaze('v3')));
 });
