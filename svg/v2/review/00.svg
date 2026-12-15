@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="192" height="208" viewBox="0 0 192 208">
   <title>Clawd review 0</title>
   <g transform="translate(21 34) scale(10)">
-    <path d="M3,12.5 h1 L4,15 h-1 Z" fill="#DE886D"/>
-    <path d="M5,12.5 h1 L6,15 h-1 Z" fill="#DE886D"/>
-    <path d="M9,12.5 h1 L10,15 h-1 Z" fill="#DE886D"/>
-    <path d="M11,12.5 h1 L12,15 h-1 Z" fill="#DE886D"/>
+    <path d="M3,12.5 h1 L4,15 h-1 Z" fill="#D97757"/>
+    <path d="M5,12.5 h1 L6,15 h-1 Z" fill="#D97757"/>
+    <path d="M9,12.5 h1 L10,15 h-1 Z" fill="#D97757"/>
+    <path d="M11,12.5 h1 L12,15 h-1 Z" fill="#D97757"/>
     <g transform="translate(0 0)">
       <g id="review-upper">
-        <rect x="2" y="6.25" width="11" height="6.75" fill="#DE886D"/>
-        <rect x="0" y="9" width="2" height="2" fill="#DE886D"/>
-        <rect x="13" y="9" width="2" height="2" fill="#DE886D"/>
+        <rect x="2" y="6.25" width="11" height="6.75" fill="#D97757"/>
+        <rect x="0" y="9" width="2" height="2" fill="#D97757"/>
+        <rect x="13" y="9" width="2" height="2" fill="#D97757"/>
       </g>
     </g>
   </g>
@@ -30,7 +30,7 @@
     </g>
   </g>
   <g id="review-eyes" transform="translate(58 110)">
-    <path fill="#000000" d="M0 0h10v19H0ZM52 0h10v19h-10Z"/>
+    <path fill="#141413" d="M0 0h10v19H0ZM52 0h10v19h-10Z"/>
   </g>
   <g id="crossbody">
     <g id="shoulder-strap">

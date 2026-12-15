@@ -9,7 +9,7 @@
     <path fill="#BFD3DD" d="M-10-4h4v-5H4v4h4v5h2v4h-20Z"/>
     <path fill="#FFFCF5" d="M-6-8h8v3h-5v3h-3Z"/>
   </g>
-  <g transform="translate(3 3)" fill="#DE886D">
+  <g transform="translate(3 3)" fill="#D97757">
     <g id="stride">
       <path d="M51 158h10l-10 26h-10Z"/>
       <path d="M71 158h10l4 23h-10Z"/>
@@ -20,7 +20,7 @@
       <rect x="41" y="94" width="110" height="70"/>
       <rect x="21" y="125" width="21" height="20"/>
       <rect x="150" y="123" width="21" height="20"/>
-      <path fill="#000000" d="M72 126h10v20h-10ZM132 126h10v20h-10Z"/>
+      <path fill="#141413" d="M72 126h10v20h-10ZM132 126h10v20h-10Z"/>
     </g>
   </g>
 </svg>

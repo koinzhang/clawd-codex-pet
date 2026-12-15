@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="192" height="208" viewBox="0 0 192 208">
   <title>Clawd jumping 3</title>
   <g transform="translate(21 9) scale(10)">
-    <path d="M3,12.4 h1 L3.385,15.4 L2.415,15.16 Z" fill="#DE886D"/>
-    <path d="M5,12.4 h1 L5.385,15.4 L4.415,15.16 Z" fill="#DE886D"/>
-    <path d="M9,12.4 h1 L10.585,15.16 L9.615,15.4 Z" fill="#DE886D"/>
-    <path d="M11,12.4 h1 L12.585,15.16 L11.615,15.4 Z" fill="#DE886D"/>
+    <path d="M3,12.4 h1 L3.385,15.4 L2.415,15.16 Z" fill="#D97757"/>
+    <path d="M5,12.4 h1 L5.385,15.4 L4.415,15.16 Z" fill="#D97757"/>
+    <path d="M9,12.4 h1 L10.585,15.16 L9.615,15.4 Z" fill="#D97757"/>
+    <path d="M11,12.4 h1 L12.585,15.16 L11.615,15.4 Z" fill="#D97757"/>
     <g transform="translate(0 0)">
-      <rect x="2" y="5.9" width="11" height="7.1" fill="#DE886D"/>
+      <rect x="2" y="5.9" width="11" height="7.1" fill="#D97757"/>
       <g id="left-shoulder" transform="rotate(22 2 9.55)">
-        <rect id="left-hand" x="0" y="8.55" width="2" height="2" fill="#DE886D"/>
+        <rect id="left-hand" x="0" y="8.55" width="2" height="2" fill="#D97757"/>
       </g>
       <g id="right-shoulder" transform="rotate(-22 13 9.55)">
-        <rect id="right-hand" x="13" y="8.55" width="2" height="2" fill="#DE886D"/>
+        <rect id="right-hand" x="13" y="8.55" width="2" height="2" fill="#D97757"/>
       </g>
-      <rect x="4" y="8.1" width="1" height="2" fill="#000000"/>
-      <rect x="10" y="8.1" width="1" height="2" fill="#000000"/>
+      <rect x="4" y="8.1" width="1" height="2" fill="#141413"/>
+      <rect x="10" y="8.1" width="1" height="2" fill="#141413"/>
     </g>
   </g>
   <g id="jump-shadow" transform="translate(57 186)" opacity="0.2">
