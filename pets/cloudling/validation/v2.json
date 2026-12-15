@@ -1,0 +1,29 @@
+{
+  "dimensions": [
+    1536,
+    2288
+  ],
+  "animation_cells": 73,
+  "minimum_edge_clearance_px": {
+    "idle": 27,
+    "running-right": 12,
+    "running-left": 12,
+    "waving": 22,
+    "jumping": 2,
+    "failed": 10,
+    "waiting": 6,
+    "running": 22,
+    "review": 18,
+    "look9": 34,
+    "look10": 32
+  },
+  "look_directions": 16,
+  "walking_rows_mirrored": true,
+  "website_added_neutral_cell": [
+    0,
+    6
+  ],
+  "api_png_sha256": "f1bcd301ee8fd602ab981b3855aa7c089c84d55261c1e91cf4a77c5acd9e148d",
+  "codex_webp_sha256": "be7d45033fb97a906bdcd3a5fbc19db2c161de47f65d6a2df3269b3980201cae",
+  "website_webp_sha256": "6dbe5a09c1a496af71f85dbff5b8be090acbf867bc0dc25f9207bb9b0f58a8d1"
+}

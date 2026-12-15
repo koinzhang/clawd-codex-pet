@@ -9,7 +9,8 @@ async function build(plan) {
   const base = await renderAtlas(plan);
   const distribution = withNeutral(plan, base);
   const local = neutral.include_in_local ? distribution : base;
-  const webp = pixels => sharp(pixels, { raw }).webp({ lossless: true, effort: 6 }).toBuffer();
+  // Keep RGB values under zero alpha for byte-for-byte comparison with decoded PNG.
+  const webp = pixels => sharp(pixels, { raw }).webp({ lossless: true, exact: true, effort: 6 }).toBuffer();
   const [png, codex] = await Promise.all([sharp(local, { raw }).png().toBuffer(), webp(local)]);
   const website = local === distribution ? codex : await webp(distribution);
   const report = await validate(plan, { png, codex, website });

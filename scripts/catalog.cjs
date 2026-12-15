@@ -43,9 +43,8 @@ function discover(base = root) {
       assert(!ids.has(pet.id), 'Duplicate pet ID ' + pet.id + ': ' + ids.get(pet.id) + ' and ' + key);
       ids.set(pet.id, key);
       targets.push({
-        slug, version, key, profile, manifest, packageDir,
+        slug, version, key, profile, manifest, dir, packageDir,
         configFile: path.join(dir, 'config', version + '.json'),
-        svgDir: path.join(dir, 'svg', version),
         reportFile: path.join(dir, 'validation', version + '.json'),
         previewDir: path.join(base, 'previews', slug, version),
         buildDir: path.join(base, 'build', slug, version),
@@ -68,7 +67,11 @@ function selectTargets(args, targets = discover()) {
 }
 
 function load(target) {
-  return { ...target, ...layout(target.version, readJson(target.configFile)) };
+  const config = readJson(target.configFile);
+  const format = config.frame_format ?? 'svg';
+  assert(['svg', 'png'].includes(format), target.key + ': invalid frame format');
+  const frameDir = path.join(target.dir, format, target.version);
+  return { ...target, ...layout(target.version, config), frameDir, format };
 }
 
 module.exports = { root, discover, selectTargets, load };

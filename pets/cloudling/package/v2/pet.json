@@ -1,0 +1,9 @@
+{
+  "id": "cloudling--koinzhang",
+  "displayName": "Cloudling",
+  "description": "A little cloud with expressive eyes that follows your cursor.",
+  "repository": "https://github.com/koinzhang/clawd-codex-pet",
+  "spritesheetPath": "spritesheet.webp",
+  "spriteVersionNumber": 2,
+  "kind": "creature"
+}

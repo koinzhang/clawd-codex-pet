@@ -17,9 +17,13 @@
     "build:v3": "node build.cjs v3",
     "preview": "node scripts/preview.cjs",
     "sync": "node build.cjs --sync",
-    "test": "node --test"
+    "test": "node --test",
+    "capture:cloudling": "node pets/cloudling/capture.cjs"
   },
   "dependencies": {
     "sharp": "0.35.4"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
   }
 }

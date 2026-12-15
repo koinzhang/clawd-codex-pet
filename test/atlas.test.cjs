@@ -68,7 +68,7 @@ test('reject malformed timing, duplicate states, bad mirrors and invalid gaze of
 for (const target of targets) {
   const plan = load(target);
   const { cell, raw } = plan;
-  test(plan.key + ' builds from its own SVGs and matches the checked-in packages', async () => {
+  test(plan.key + ' builds from its own frames and matches the checked-in packages', async () => {
     const { png, website, codex, report } = await build(plan);
     assert.deepEqual(report, require(plan.reportFile));
     assert.equal(report.animation_cells, plan.frames.length);
@@ -108,4 +108,30 @@ test('all 16 gaze positions match pixel for pixel across V2 and V3', async () =>
     return sharp(tracked(plan)).extract({ left: 0, top: 9 * 208, width: 1536, height: 416 }).raw().toBuffer();
   };
   assert((await gaze('v2')).equals(await gaze('v3')));
+});
+
+test('Cloudling V2 follows the pointer through 16 distinct directions', async () => {
+  const plan = load(selectTargets(['cloudling', 'v2'], targets)[0]);
+  assert.equal(plan.format, 'png');
+  assert.deepEqual(plan.rows.map(r => r.state), standard);
+  assert.deepEqual(plan.rows.map(r => r.count), [6, 8, 8, 4, 5, 8, 6, 6, 6, 8, 8]);
+  assert(!plan.neutral.include_in_local);
+  const { width, height } = plan.cell;
+  const pixels = await sharp(tracked(plan)).raw().toBuffer();
+  // The blue eyes are the only saturated blue region in the center of the white cloud.
+  for (const { row, column, name } of plan.frames.filter(f => f.offset)) {
+    let dx = 0, dy = 0, count = 0;
+    for (let y = 60; y < 148; y++) {
+      for (let x = 50; x < 142; x++) {
+        const i = ((row * height + y) * plan.raw.width + column * width + x) * 4;
+        if (pixels[i + 3] < 220 || pixels[i + 2] - pixels[i] < 65) continue;
+        dx += x + 0.5 - width / 2;
+        dy += y + 0.5 - height / 2;
+        count++;
+      }
+    }
+    assert(count && Math.hypot(dx, dy) / count > 3, name + '°: missing or centered eyes');
+    const angle = Math.atan2(dx, -dy) * 180 / Math.PI;
+    assert(Math.abs((angle - name + 540) % 360 - 180) < 11.25, name + '°: eyes point to ' + angle);
+  }
 });

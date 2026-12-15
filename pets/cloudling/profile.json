@@ -1,0 +1,12 @@
+{
+  "name": "Cloudling",
+  "actions": {
+    "idle": { "label": "待机", "hint": "云宝轻轻呼吸，偶尔眨眼。" },
+    "running": { "label": "编码", "hint": "云宝转动身体，眼睛切换成代码符号。" },
+    "waiting": { "label": "提醒", "hint": "任务需要输入时，云宝摇晃并发出提示光环。" },
+    "review": { "label": "检查", "hint": "用放大镜逐个检查代码符号。" },
+    "jumping": { "label": "欢跃", "hint": "云宝弹起，彩色光环随笑眼亮起。" },
+    "waving": { "label": "招呼", "hint": "云宝探头，左右轻晃打招呼。" },
+    "failed": { "label": "出错", "hint": "云宝变成乌云，眼睛变成两个叉。" }
+  }
+}

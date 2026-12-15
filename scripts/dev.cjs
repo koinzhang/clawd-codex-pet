@@ -63,7 +63,7 @@ const server = http.createServer((req, res) => {
 
 for (const dir of ['pets', 'viewer']) {
   fs.watch(path.join(root, dir), { recursive: true }, (_event, file) => {
-    if (!file || /\.(svg|json|css|html|js)$/.test(file)) schedule();
+    if (!file || /\.(png|svg|json|css|html|js)$/.test(file)) schedule();
   });
 }
 

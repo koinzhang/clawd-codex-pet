@@ -2,17 +2,17 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const sharp = require(process.env.SHARP_MODULE || 'sharp');
 
-async function render({ svgDir, cell }, frame) {
+async function render({ frameDir, format, cell }, frame) {
   const { width, height, channels } = cell;
-  const filename = String(frame.name).padStart(2, '0') + '.svg';
-  const source = path.join(svgDir, frame.source, filename);
+  const filename = String(frame.name).padStart(2, '0') + '.' + format;
+  const source = path.join(frameDir, frame.source, filename);
   let image = sharp(source);
   if (frame.mirror) image = image.flop();
 
   const { data, info } = await image.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   assert(info.width === width && info.height === height && info.channels === channels,
     source + ': unexpected frame dimensions or channels');
-  if (!frame.offset) return data;
+  if (!frame.offset || format === 'png') return data;
 
   // Preserve the original look renderer's rounding on partially transparent pixels.
   return sharp({ create: { ...cell, background: '#00000000' } })

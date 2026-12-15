@@ -1,6 +1,6 @@
 # Codex 宠物图集
 
-这里按角色和版本管理 SVG 动作帧，使用同一套脚本构建、校验和预览宠物。目前收录 Clawd V2 和 V3。
+这里按角色和版本管理 SVG 和 PNG 动作帧，使用同一套脚本构建、校验和预览宠物。目前收录 Clawd V2、Clawd V3 和 Cloudling V2。
 
 **[交互式预览器](previews/index.html)** · 下载 HTML 或在本地双击打开。图集已内嵌，可离线使用。
 
@@ -8,8 +8,11 @@
 | --- | --- | ---: | ---: | --- | --- |
 | V2 稳定版 | Clawd V2 | 左右 | 4～8 帧 | 1536 × 2288 | [动作](previews/clawd/v2/all-states.gif) · [完整图集](previews/clawd/v2/spritesheet.png) |
 | V3 实验版 | Clawd V3 | 八方向 | 4 帧 | 1536 × 3536 | [动作](previews/clawd/v3/all-states.gif) · [完整图集](previews/clawd/v3/spritesheet.png) |
+| V2 | Cloudling（云宝） | 左右 | 4～8 帧 | 1536 × 2288 | [动作](previews/cloudling/v2/all-states.gif) · [完整图集](previews/cloudling/v2/spritesheet.png) |
 
-两个版本每格都是 192 × 208 像素，都支持 [16 个视线方向](previews/clawd/v3/look-loop.gif)。Clawd 看向光标时，头顶的三点对话气泡会随视线轻移，气泡尾巴始终指向 Clawd。V3 新增的六行分别用于向上、向下、右上、左上、右下和左下跑动。
+Cloudling 会眨眼、转动身体显示代码符号，还会用放大镜检查代码。查看[视线循环](previews/cloudling/v2/look-loop.gif)和[动作来源与采帧方法](pets/cloudling/README.md)。
+
+Clawd 两个版本每格都是 192 × 208 像素，都支持 [16 个视线方向](previews/clawd/v3/look-loop.gif)。Clawd 看向光标时，头顶的三点对话气泡会随视线轻移，气泡尾巴始终指向 Clawd。V3 新增的六行分别用于向上、向下、右上、左上、右下和左下跑动。
 
 Clawd 戴着耳机陪你写代码。鼠标悬停时，它会跳起来送你一颗粉色爱心。有未读结果时，它就换上绿色邮差帽，从邮包里掏出一封信。
 
@@ -22,10 +25,10 @@ Clawd 戴着耳机陪你写代码。鼠标悬停时，它会跳起来送你一�
 预览器会列出已收录的角色。选中角色后，默认并排播放它的所有版本，也可以单独查看一个版本。只有一个版本时自动隐藏版本切换。两侧共用播放时钟，各自按配置中的帧时长播放。点击时间轴上的任意帧，两侧会暂停在同一时刻。
 
 - 选择「跑动」，移动指针或点选方向。V3 支持八方向，V2 只左右跑动，面板会标出实际朝向。
-- 选择「视线」，移动指针或点选角度，检查 16 个方向的气泡。点击「播放」可自动轮播。
+- 选择「视线」，移动指针或点选角度，检查 16 个方向的视线。点击「播放」可自动轮播。
 - 切换深浅背景、80 px 宽度或播放倍速，检查细节和节奏。
 
-修改动画时，在仓库根目录运行 `npm ci` 和 `npm run dev`，打开终端打印的地址。默认使用 [本地端口 4173](http://127.0.0.1:4173/)，占用时自动选择空闲端口。保存 SVG、版本配置或 `viewer/` 下的源码后，页面自动刷新，保留当前角色、版本、动作和播放位置。预览在内存中构建，不会改写分发文件。按 Ctrl+C 停止服务。
+修改动画时，在仓库根目录运行 `npm ci` 和 `npm run dev`，打开终端打印的地址。默认使用 [本地端口 4173](http://127.0.0.1:4173/)，占用时自动选择空闲端口。保存 SVG、PNG、版本配置或 `viewer/` 下的源码后，页面自动刷新，保留当前角色、版本、动作和播放位置。预览在内存中构建，不会改写分发文件。按 Ctrl+C 停止服务。
 
 ## 构建和安装
 
@@ -51,13 +54,12 @@ npm test
 
 ### 并行安装
 
-两个版本使用不同目录和 ID。首次在 macOS 或 Linux 本地安装时，在已构建的仓库根目录执行以下命令。已有目录会保留。
+各角色和版本使用不同目录和 ID。首次在 macOS 或 Linux 本地安装时，在已构建的仓库根目录执行以下命令。已有目录会保留。
 
 ```sh
 pets_dir="${CODEX_HOME:-$HOME/.codex}/pets"
 mkdir -p "$pets_dir" &&
-for version in v2 v3; do
-  src="build/clawd/$version/codex"
+for src in build/clawd/v2/codex build/clawd/v3/codex build/cloudling/v2/codex; do
   id=$(node -p "require('./$src/pet.json').id") || break
   if [ -e "$pets_dir/$id" ]; then
     echo "Skipping existing $id"
@@ -67,7 +69,7 @@ for version in v2 v3; do
 done
 ```
 
-在 Codex 宠物设置中选择 Clawd V2（`clawd--koinzhang`）或 Clawd V3（`clawd-v3--koinzhang`）。本地文件不会自动更新已迁移到账号的宠物。
+在 Codex 宠物设置中选择 Clawd V2（`clawd--koinzhang`）、Clawd V3（`clawd-v3--koinzhang`）或 Cloudling（`cloudling--koinzhang`）。本地文件不会自动更新已迁移到账号的宠物。
 
 ### 产物和路径迁移
 
@@ -76,7 +78,7 @@ done
 | 路径 | 内容 |
 | --- | --- |
 | `pets/<角色>/profile.json` | 角色名称、预览渲染方式和动作文案 |
-| `pets/<角色>/config/vN.json`、`pets/<角色>/svg/vN/` | 每个版本的图集配置和静态 SVG 帧 |
+| `pets/<角色>/config/vN.json`、`pets/<角色>/<格式>/vN/` | 每个版本的图集配置和静态帧，格式为 svg 或 png |
 | `pets/<角色>/package/vN/` | 源清单和分发 WebP。清单的 `repository` 记录源码地址 |
 | `pets/<角色>/validation/vN.json` | 动作和视线格数、最小边距、文件 SHA-256 |
 | `build/<角色>/vN/codex/` | 本地安装用的清单和无损 WebP |
@@ -101,7 +103,7 @@ V2 和 V3 共用一套配色。身体用陶土橙 `#D97757`，眼睛用深色 `#
 
 1. 创建 `pets/<角色>/`，目录名使用小写英文字母开头，可包含数字和连字符。保留 `v2` 等版本号给命令行简写。将角色来源及授权说明放在角色目录内。
 2. 写入 `profile.json`，最少需要 `{"name":"示例宠物"}`。像素画可启用 `pixelated`。需要专属动作名或说明时，参考 [Clawd 配置](pets/clawd/profile.json) 的 `actions`。
-3. 参照 [V2 配置](pets/clawd/config/v2.json) 定义 `config/v2.json`，在 `svg/v2/<状态>/` 下提供对应的透明静态 SVG 帧。含脚本的动画 SVG 需要先采帧，构建器不会执行其中的 JavaScript。
+3. 参照 [V2 配置](pets/clawd/config/v2.json) 定义 `config/v2.json`，在 `svg/v2/<状态>/` 下提供对应的透明静态 SVG 帧。使用 PNG 时在配置中设置 `"frame_format": "png"` 并将帧放到 `png/v2/<状态>/`。含脚本的动画 SVG 需要先采帧，常规构建不会执行其中的 JavaScript。
 4. 参照 [V2 清单](pets/clawd/package/v2/pet.json) 创建 `package/v2/pet.json`。每份清单的 `id` 必须在所有角色和版本中唯一，`spriteVersionNumber` 要与版本目录一致。
 5. 运行 `npm run preview -- <角色> v2` 检查效果。确认后运行 `npm run sync -- <角色> v2` 和 `npm test`。同时新增多个角色时，首次同步用 `npm run sync`，确保离线预览器能读到所有分发包。
 
@@ -110,3 +112,5 @@ V2 和 V3 共用一套配色。身体用陶土橙 `#D97757`，眼睛用深色 `#
 ## 来源与授权
 
 [本仓库](https://github.com/koinzhang/clawd-codex-pet) 中的 Clawd 基于 [godxxy1229/clawd-codex-pet](https://github.com/godxxy1229/clawd-codex-pet) 的 SVG 动画制作。Clawd 角色版权归 [Anthropic](https://www.anthropic.com) 所有。这是非官方作品，使用前请阅读[原作权利声明](pets/clawd/ARTWORK-NOTICE.txt)。
+
+Cloudling 美术由鹿鹿（[@rullerzhou-afk](https://github.com/rullerzhou-afk)）创作，保留所有权利。详见 [Cloudling 权利声明](pets/cloudling/ARTWORK-NOTICE.txt)。

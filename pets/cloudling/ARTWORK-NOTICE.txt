@@ -1,0 +1,13 @@
+Cloudling (云宝) artwork by 鹿鹿 (@rullerzhou-afk). All rights reserved.
+
+The PNG frames, sprite sheets and previews are adapted from the scripted SVGs
+in themes/cloudling/assets/ in clawd-on-desk, theme 0.2.0, revision
+398b7f2980b5591814ffb99410e7e1528eefc2be.
+
+Original project  https://github.com/rullerzhou-afk/clawd-on-desk
+Artwork notice    https://github.com/rullerzhou-afk/clawd-on-desk/blob/398b7f2980b5591814ffb99410e7e1528eefc2be/assets/LICENSE
+
+The upstream source code license does not cover the artwork. This adaptation
+grants no additional rights. The original design pays homage to the OpenAI
+Codex logo. OpenAI and Codex marks belong to OpenAI. This is an unofficial
+adaptation with no affiliation with or endorsement by OpenAI.
